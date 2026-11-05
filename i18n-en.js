@@ -91,7 +91,7 @@
     'Alle Schulden und offenen Verbindlichkeiten': 'All debts and open liabilities',
     'Asset-Flächen': 'Asset areas', 'Asset-Flächen ein/aus': 'Asset areas on/off', 'Log-Skala': 'Log scale', 'Logarithmische Skala': 'Logarithmic scale',
     'Alle': 'All', '{0} J': '{0} Y', '{0} M': '{0} M',
-    'Vermögensentwicklung': 'Wealth development', 'Gespart': 'Saved', 'Wertänderung': 'Change in value', '{0} {1} – Heute': '{0} {1} – today',
+    'Vermögensentwicklung': 'Wealth development', 'Gespart': 'Saved', 'Wertänderung': 'Change in value', 'Gesamt': 'Total', '{0} {1} – Heute': '{0} {1} – today',
     'Notgroschen': 'Emergency fund', 'Verschuldung': 'Debt ratio', 'Sparleistung': 'Savings', 'Ø Sparleistung / Monat': 'Avg savings / month',
     'Kreditverlauf berechnet': 'Loan history calculated',
     'Fehlende Monate stammen aus dem Tilgungsplan. Asset-Werte ohne eigenen Eintrag sind mit dem zuletzt bekannten Wert geschätzt.': 'Missing months come from the repayment plan. Asset values without their own entry are estimated with the last known value.',

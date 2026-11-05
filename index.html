@@ -1037,6 +1037,7 @@ body.iso-mode .hero-label::before{display:none}
 .v2-flow-head{display:flex;align-items:center;gap:12px}
 .v2-flow-total{font-size:17px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
 .v2-flow-total.up{color:var(--green)} .v2-flow-total.down{color:var(--red)}
+.v2-flow-tot .k{display:none;font-size:13px;color:var(--muted)}
 .v2-chev-down{transform:rotate(135deg);transition:transform .2s;margin:0 2px 4px 0}
 .flow-section.open .v2-chev-down{transform:rotate(-45deg);margin:4px 2px 0 0}
 .v2-flow-split{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;padding-top:12px;box-shadow:inset 0 .5px 0 var(--sep)}
@@ -1071,6 +1072,26 @@ body.iso-mode .hero-label::before{display:none}
 .v2-stat{display:flex;flex-direction:column;min-width:0}
 .v2-stat .k{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .v2-stat .n{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:1px}
+/* iPhone und iPad: Kennzahlen der Vermögensentwicklung mittig (Mac-Ansicht ≥1280px bleibt linksbündig) */
+@media (max-width:1279px){
+  .v2-flow-split>div,.v2-stat{align-items:center;text-align:center}
+  .v2-flow-split>div+div{padding-left:0}
+  .v2-stat .k{max-width:100%}
+}
+/* iPad: alle Kennzahlen in einer Reihe statt 2×2 */
+@media (min-width:768px) and (max-width:1279px){
+  .v2-flow-stats{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+  /* Kopfzeile als Raster: Titel | Gespart | Wertänderung | Gesamt | ˅ – drei gleich breite Zellen mit Trennlinien */
+  .flow-toggle{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr)) 22px;align-items:center}
+  .v2-flow-head,.v2-flow-split{display:contents}
+  .v2-flow-head .v2-t{grid-column:1;grid-row:1;padding-right:12px}
+  .v2-flow-split>div{grid-row:1;padding:2px 12px;box-shadow:inset .5px 0 0 var(--sep)}
+  .v2-flow-split>div:first-child{grid-column:2}
+  .v2-flow-split>div+div{grid-column:3;padding-left:12px;box-shadow:inset .5px 0 0 var(--sep)}
+  .v2-flow-tot{grid-column:4;grid-row:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:2px 12px;box-shadow:inset .5px 0 0 var(--sep)}
+  .v2-flow-tot .k{display:block}
+  .v2-flow-head .v2-chev{grid-column:5;grid-row:1;justify-self:end}
+}
 
 /* Popups als runde Karten */
 .live-popup{border:none;border-radius:18px;padding:18px 20px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
@@ -2861,7 +2882,7 @@ label,.ds-l,.ob-l,.lp-cell small,.v2-ap-field>span{-webkit-hyphens:auto;hyphens:
 </div>
 <div class="ds-toast" id="dsToast" role="status" aria-live="polite"></div>
 
-<script src="i18n-en.js?v=22"></script>
+<script src="i18n-en.js?v=23"></script>
 <script src="data-store.js?v=33"></script>
 <script src="loan-model.js?v=2"></script>
 <script src="loan-history.js?v=1"></script>
@@ -4051,7 +4072,7 @@ function renderFlowSection(){
   const sg=v=>(v>0.5?'+':v<-0.5?'−':'±')+fmt(Math.abs(v));
   const tone=v=>v>0.5?'up':v<-0.5?'down':'';
   let h=`<div class="flow-toggle" id="flowToggle">`;
-  h+=`<div class="v2-flow-head"><span class="v2-t"><span class="v2-t1">Vermögensentwicklung</span><span class="v2-t2" id="v2FlowPeriod"></span></span><span class="v2-flow-total" id="v2FlowTotal"></span><span class="v2-chev v2-chev-down"></span></div>`;
+  h+=`<div class="v2-flow-head"><span class="v2-t"><span class="v2-t1">Vermögensentwicklung</span><span class="v2-t2" id="v2FlowPeriod"></span></span><span class="v2-flow-tot"><span class="k">Gesamt</span><span class="v2-flow-total" id="v2FlowTotal"></span></span><span class="v2-chev v2-chev-down"></span></div>`;
   h+=`<div class="v2-flow-split"><div><span class="k">Gespart</span><span class="n" id="v2FlowSaved"></span></div><div><span class="k">Wertänderung</span><span class="n" id="v2FlowValue"></span></div></div>`;
   h+=`</div><div class="flow-details">`;
   h+=`<div class="range-pills v2-flow-range">`+[[3,'3 M'],[6,'6 M'],[12,'1 J'],[0,'Alle']].map(([v,l])=>`<button class="range-btn${_flowPreset===v?' active':''}" data-fp="${v}">${l}</button>`).join('')+`</div>`;
@@ -9427,7 +9448,7 @@ function buildDynamicForm(){
   html+=`<button class="v2-textbtn v2-strong" id="btnSave" onclick="saveEntry()" style="display:none">Speichern</button></span></div>`;
   html+=_monthCardHTML(allData);
   html+=_migrationCardHTML();
-  html+=_nextStepsHTML();
+  /* „Nach und nach ergänzen“ wird auf der Daten-Seite nicht mehr angezeigt (2026-11-05); _nextSteps bleibt für Tests/Einrichtung */
   html+=`<div class="sec-h">Bereiche</div>`;
 
   /* Haushalt: weitere Personen und Kinder (Schema 14). Ihre Einkünfte und Altersvorsorge werden ihnen zugeordnet. */
@@ -14986,7 +15007,7 @@ function _setupDoneView(s){
     body:`<div class="ob-example ob-summary"><span class="ob-example-label">Nettovermögen</span><strong class="ob-example-total">${(assets-debts).toLocaleString('de-DE',{maximumFractionDigits:0})} <small>€</small></strong>${_setupSparkHTML(s)}${_guideRows(rows)}</div>`
       +_setupAssumptionHTML(s)
       +((s.historyFailed||[]).length?`<p class="ob-hint ob-hint-warn">Für ${escHTML(s.historyFailed.join(', '))} konnten gerade keine Kurse geladen werden. Dort beginnt der Verlauf heute; den Kurs kannst du später auf der Daten-Seite verbinden.</p>`:'')
-      +`<div class="ob-later"><b>Nach und nach, wann du magst</b><ul>${next.slice(0,3).map(t=>`<li>${escHTML(t)}</li>`).join('')}</ul><span>Diese Vorschläge findest du auf der Daten-Seite.</span></div>`,
+      +`<div class="ob-later"><b>Nach und nach, wann du magst</b><ul>${next.slice(0,3).map(t=>`<li>${escHTML(t)}</li>`).join('')}</ul></div>`,
     foot:`<button type="button" class="btn btn-primary" data-act="finish">Los geht’s</button><p class="ob-foot-note">Deine Daten bleiben auf diesem Gerät.</p>`};
 }
 /* A6: angenommenes Wachstum der gewählten Anlagen sichtbar machen (Standardwerte je Kategorie) */
