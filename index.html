@@ -1624,111 +1624,207 @@ body.dark{--lp1:#7aaa82;--lp2:#a9c3ad;--lp3:#c07058;--lp4:#8d887c}
 .ps-open-t{display:flex;flex-direction:column}
 .ps-open-t b{font-weight:500;font-size:16px}
 .ps-open-t small{font-size:13px;opacity:.82;margin-top:2px}
+/* 05.11.2026: Partner-Story im Design der iOS-App (Entwurf „Partner-Story, 10 Screens“, PO 22.10.2026): je Story eine
+   Farbwelt (Verlauf mit drei schwebenden Lichtkugeln), oben Stichwort, große fette Überschrift, hochzählende Zahl, Text und
+   eine eigene Grafik; Schrift dunkel auf Gelb und Limette. Maße wie in der App (Inhalt 28px Rand, kompakt unter 720px Höhe). */
 .ps{position:fixed;inset:0;z-index:12000;background:rgba(8,8,7,.86);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s}
 .ps.show{opacity:1}
-.ps-frame{position:relative;width:100%;height:100%;overflow:hidden;color:#f6f2ec;touch-action:none;-webkit-user-select:none;user-select:none;background:#121211}
+.ps-frame{position:relative;width:100%;height:100%;overflow:hidden;color:var(--pink,#fbf8f4);touch-action:none;-webkit-user-select:none;user-select:none;background:#121211;container-type:size;transition:color .35s}
 @media (min-width:600px){.ps-frame{height:min(92vh,860px);width:auto;aspect-ratio:9/16;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.5)}}
-.ps-prog{position:absolute;z-index:3;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:4px}
-.ps-prog i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}
-.ps-prog i b{display:block;height:100%;width:0;background:#f6f2ec}
+.ps svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ps svg .f{fill:currentColor;stroke:none}
+.ps-prog{position:absolute;z-index:5;top:max(12px,calc(env(safe-area-inset-top) + 4px));left:12px;right:12px;display:flex;gap:4px}
+.ps-prog i{flex:1;height:3px;border-radius:2px;background:color-mix(in srgb,currentColor 28%,transparent);overflow:hidden}
+.ps-prog i b{display:block;height:100%;width:0;background:currentColor}
 .ps-prog i.done b{width:100%}
 .ps-prog i.run b{animation:psFill 7s linear forwards}
 .ps.paused .ps-prog i.run b{animation-play-state:paused}
 @keyframes psFill{from{width:0}to{width:100%}}
-.ps-top{position:absolute;z-index:3;top:calc(max(12px,env(safe-area-inset-top)) + 12px);left:14px;right:8px;display:flex;align-items:center;justify-content:space-between}
-.ps-brand{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;opacity:.92}
-.ps-brand img{width:22px;height:22px;border-radius:6px}
-.ps-close{width:40px;height:40px;border:none;background:none;color:#f6f2ec;font-size:28px;line-height:1;cursor:pointer;opacity:.9}
+.ps-top{position:absolute;z-index:5;top:calc(max(12px,calc(env(safe-area-inset-top) + 4px)) + 9px);left:14px;right:6px;display:flex;align-items:center;justify-content:space-between}
+.ps-brand{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;opacity:.92}
+.ps-brand img{width:24px;height:24px;border-radius:6px}
+.ps-close{width:44px;height:44px;padding:0;border:none;background:none;color:inherit;cursor:pointer;opacity:.9;display:grid;place-items:center}
+.ps-close svg{width:19px;height:19px;stroke-width:1.6}
 .ps-slides{position:absolute;inset:0}
-.ps-s{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:96px 28px calc(64px + env(safe-area-inset-bottom));isolation:isolate;overflow:hidden;
-  background:radial-gradient(120% 80% at 20% 10%,var(--c2),var(--c1) 70%);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;text-shadow:0 1px 14px rgba(0,0,0,.14)}
-/* 16.10.2026: bunter – zwei weiche Lichtflecken je Story, ein Bild (Emoji) und eine Witz-Zeile */
-.ps-s::before,.ps-s::after{content:'';position:absolute;z-index:-1;aspect-ratio:1;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.26),rgba(255,255,255,0) 66%)}
-.ps-s::before{width:80%;top:-14%;right:-26%}
-.ps-s::after{width:62%;bottom:-12%;left:-22%;opacity:.65}
-.ps-s.on::before{animation:psBlob 9s ease-in-out infinite alternate}
-.ps-s.on::after{animation:psBlob 11s ease-in-out infinite alternate-reverse}
-@keyframes psBlob{to{transform:translate(-9%,11%) scale(1.18)}}
-.ps-emo{align-self:flex-start;font-size:58px;line-height:1;margin:0 0 16px;text-shadow:none;filter:drop-shadow(0 10px 16px rgba(0,0,0,.22))}
-.ps-s.on .ps-emo{animation:psPop .6s cubic-bezier(.2,1.6,.4,1) both,psFloat 3.4s ease-in-out .6s infinite}
-@keyframes psPop{from{opacity:0;transform:scale(.3) rotate(-14deg)}}
-@keyframes psFloat{50%{transform:translateY(-8px) rotate(4deg)}}
-.ps-inl{display:inline-block;text-shadow:none}
-.ps-joke{align-self:flex-start;margin:16px 0 0;padding:9px 13px;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,.17);font-size:14.5px;line-height:1.42;max-width:30em;text-shadow:none}
-.ps-s.on{opacity:1;visibility:visible}
-.ps-k{font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin:0}
-.ps-big{font-size:clamp(40px,12vw,60px);font-weight:300;line-height:1.08;letter-spacing:-.02em;margin:12px 0 0;font-variant-numeric:tabular-nums}
-.ps-t{font-size:18px;line-height:1.45;margin:18px 0 0;opacity:.92;max-width:30em}
-.ps-viz{margin-top:28px}
-.ps-s.on .ps-k,.ps-s.on .ps-big,.ps-s.on .ps-t,.ps-s.on .ps-joke,.ps-s.on .ps-viz{animation:psIn .6s cubic-bezier(.2,.7,.2,1) both}
-.ps-s.on .ps-big{animation-delay:.08s}.ps-s.on .ps-t{animation-delay:.18s}.ps-s.on .ps-joke{animation-delay:.6s}.ps-s.on .ps-viz{animation-delay:.3s}
-@keyframes psIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.ps-hint{position:absolute;z-index:3;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));text-align:center;font-size:12px;opacity:.55;margin:0}
-.ps-logo{width:120px;height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.35))}
-.ps-hero{position:relative;display:inline-block;padding:10px 70px 10px 0}
-.ps-stk i{position:absolute;font-style:normal;font-size:30px;text-shadow:none}
-.ps-stk i:nth-child(1){left:118px;top:-6px}.ps-stk i:nth-child(2){left:150px;top:44px}.ps-stk i:nth-child(3){left:96px;top:96px}.ps-stk i:nth-child(4){left:-14px;top:84px}
-.ps-s.on .ps-stk i{animation:psPop .5s cubic-bezier(.2,1.6,.4,1) both,psFloat 3s ease-in-out infinite}
-.ps-s.on .ps-stk i:nth-child(1){animation-delay:.5s,1s}.ps-s.on .ps-stk i:nth-child(2){animation-delay:.65s,1.5s}.ps-s.on .ps-stk i:nth-child(3){animation-delay:.8s,.7s}.ps-s.on .ps-stk i:nth-child(4){animation-delay:.95s,1.2s}
-.ps-bars{display:flex;flex-direction:column;gap:12px}
-.ps-bar{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:15px}
-.ps-bar i{grid-column:1/-1;height:12px;border-radius:6px;background:rgba(246,242,236,.85);order:3;transform-origin:left}
-.ps-bar em{font-style:normal;margin-right:8px;text-shadow:none}
-.ps-c0 i{background:#ffe066}.ps-c1 i{background:#ff9ec4}.ps-c2 i{background:#a8dcff}
-.ps-s.on .ps-bar i{animation:psGrow .9s cubic-bezier(.2,.7,.2,1) both}.ps-s.on .ps-c0 i{animation-delay:.35s}.ps-s.on .ps-c1 i{animation-delay:.5s}.ps-s.on .ps-c2 i{animation-delay:.65s}
-@keyframes psGrow{from{transform:scaleX(0)}}
-.ps-bar b{font-weight:400;font-variant-numeric:tabular-nums}
-.ps-ring{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#f6f2ec calc(var(--p)*1%),rgba(255,255,255,.18) 0)}
-.ps-ring b{width:100px;height:100px;border-radius:50%;display:grid;place-items:center;background:var(--c1);font-weight:400;font-size:24px}
-.ps-time .lp-bar{height:14px;gap:4px}
-.ps-time .lp-bar i{opacity:1;background:rgba(255,255,255,.26)!important}
-.ps-time .lp-ticks{color:rgba(246,242,236,.75);font-size:13px}
-.ps-hl-1 i:nth-child(1),.ps-hl-2 i:nth-child(2),.ps-hl-3 i:nth-child(3),.ps-hl-4 i:nth-child(4){opacity:1!important;background:#fff!important;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
-.ps-split{display:flex;height:18px;border-radius:9px;overflow:hidden;gap:3px}
-.ps-split i{background:#f6f2ec}.ps-split b{background:rgba(246,242,236,.32)}
-.ps-legend{display:flex;gap:18px;margin-top:10px;font-size:14px;opacity:.9}
-.ps-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.ps-legend i.a{background:#f6f2ec}.ps-legend i.b{background:rgba(246,242,236,.32)}
-.ps-legend i.y{background:#8dffb8}.ps-legend i.n{background:rgba(246,242,236,.24)}
-.ps-dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:200px}
-.ps-dots i{aspect-ratio:1;border-radius:50%;background:rgba(246,242,236,.2)}
-.ps-dots i.y{background:#8dffb8;box-shadow:0 0 8px rgba(141,255,184,.45)}
-.ps-dots+.ps-legend{margin-top:14px}
-.ps-s.on .ps-dots i{animation:psDot .35s ease both;animation-delay:calc(.3s + var(--i)*12ms)}
-@keyframes psDot{from{transform:scale(0)}to{transform:none}}
-.ps-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
-.ps-list li{display:grid;grid-template-columns:auto auto 1fr auto;gap:12px;align-items:baseline;font-size:17px;padding-bottom:10px;border-bottom:1px solid rgba(246,242,236,.18)}
-.ps-emo-s{font-size:20px;text-shadow:none}
-.ps-s.on .ps-list li{animation:psIn .5s cubic-bezier(.2,.7,.2,1) both}.ps-s.on .ps-list li:nth-child(2){animation-delay:.45s}.ps-s.on .ps-list li:nth-child(3){animation-delay:.6s}.ps-s.on .ps-list li:nth-child(4){animation-delay:.75s}.ps-s.on .ps-list li:nth-child(5){animation-delay:.9s}
-/* Zinseszins: vier Schneebälle von heute bis zum Arbeitsende */
-.ps-snow{display:flex;align-items:flex-end;gap:14px}
-.ps-snow div{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:56px}
-.ps-snow i{display:block;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dff4ff 55%,#b8def5);box-shadow:0 8px 18px rgba(0,0,0,.18)}
-.ps-snow b{font-weight:500;font-size:14px;font-variant-numeric:tabular-nums}
-.ps-snow small{font-size:12.5px;opacity:.8}
-.ps-s.on .ps-snow div{animation:psPop .55s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(.35s + var(--i)*.2s)}
-/* Einschätzung: Tacho mit Ziel-Marke, Punkte, Hinweis */
-.ps-gauge{display:block;width:170px;height:auto;overflow:visible}
+/* Neue Story blendet über der alten ein, die alte geht erst danach (kein Abdunkeln dazwischen) */
+.ps-s{position:absolute;inset:0;overflow:hidden;isolation:isolate;color:var(--ink);--W:calc(100cqw - 56px);opacity:0;visibility:hidden;transition:opacity .15s linear .35s,visibility 0s linear .5s}
+.ps-s.on{opacity:1;visibility:visible;z-index:1;transition:opacity .35s ease}
+.ps-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(135deg,var(--a) 0%,color-mix(in srgb,var(--a),var(--b)) 25%,var(--b) 50%,color-mix(in srgb,var(--b),var(--d)) 75%,var(--d) 100%)}
+.ps-bg::before{content:'';position:absolute;left:10%;top:15%;width:80%;height:70%;border-radius:50%;background:radial-gradient(closest-side,var(--b),transparent);opacity:.75;filter:blur(30px)}
+.ps-orb{position:absolute;border-radius:50%;aspect-ratio:1;filter:blur(calc(var(--D)*.012));
+  background:radial-gradient(ellipse 62% 62% at 32% 26%,color-mix(in srgb,var(--l) 95%,transparent) 0%,color-mix(in srgb,color-mix(in srgb,var(--l),var(--s) 45%) 75%,transparent) 42%,color-mix(in srgb,var(--s) 55%,transparent) 86%,transparent 100%)}
+.ps-orb.o1{--D:125cqw;width:var(--D);left:calc(82cqw - var(--D)/2);top:calc(98cqh - var(--D)/2)}
+.ps-orb.o2{--D:78cqw;width:var(--D);left:calc(2cqw - var(--D)/2);top:calc(66cqh - var(--D)/2)}
+.ps-orb.o3{--D:42cqw;width:var(--D);left:calc(92cqw - var(--D)/2);top:calc(16cqh - var(--D)/2);opacity:.85}
+.ps-s.on .ps-bg::before{animation:psMesh 16s ease-in-out infinite alternate}
+.ps-s.on .o1{animation:psOrbA 26s ease-in-out infinite alternate}
+.ps-s.on .o2{animation:psOrbB 23s ease-in-out infinite alternate}
+.ps-s.on .o3{animation:psOrbC 19s ease-in-out infinite alternate}
+@keyframes psMesh{0%{transform:translate(-8%,6%)}50%{transform:translate(6%,-6%)}100%{transform:translate(8%,8%)}}
+@keyframes psOrbA{0%{translate:-14px 10px}50%{translate:12px -12px}100%{translate:-6px -4px}}
+@keyframes psOrbB{0%{translate:12px -16px}50%{translate:-10px 14px}100%{translate:8px 6px}}
+@keyframes psOrbC{0%{translate:-10px 8px}50%{translate:10px -10px}100%{translate:-4px 10px}}
+.ps-c{position:relative;height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 84px) 28px calc(env(safe-area-inset-bottom) + 20px);text-shadow:0 2px 8px rgba(0,0,0,.16)}
+.ps-dark .ps-c{text-shadow:none}
+.ps-k{margin:0;font-size:13px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;opacity:.85}
+.ps-title{margin:10px 0 0;font-size:min(54px,calc(var(--W)*.14));font-weight:700;line-height:.86;letter-spacing:-.035em}
+.ps-title.short{font-size:min(76px,calc(var(--W)*.2))}
+.ps-title.multi{font-weight:600;line-height:.95}
+.ps-title.arrow{letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ps-ar{width:.5em;height:.5em;margin-left:12px;color:var(--l);stroke-width:2.6!important;vertical-align:.06em}
+.ps-fit{white-space:nowrap}
+.ps-count{margin:14px 0 0;font-size:min(84px,calc(var(--W)*.22));font-weight:700;line-height:1.02;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.ps-count.first{margin-top:8px}
+.ps-count.pct{font-size:min(160px,calc(var(--W)*.42));line-height:.95;letter-spacing:-.05em}
+.ps-count .u{font-size:.42em;font-weight:300;letter-spacing:0;margin-left:2px}
+.ps-sub{margin:6px 0 0;font-size:19px;font-weight:500;line-height:1.3}
+.ps-sub.prom{margin-top:2px;font-size:min(42px,calc(var(--W)*.11));font-weight:700;line-height:.92;letter-spacing:-.03em}
+.ps-t{margin:16px 0 0;font-size:18px;line-height:1.38;opacity:.92}
+.ps-t.big{font-size:24px;line-height:1.3}
+.ps-art{margin-top:34px}
+.ps-sp{flex:1}
+.ps-note{align-self:flex-start;margin:0;padding:9px 14px;border-radius:999px;font-size:13px;font-weight:500;text-shadow:none;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ps-hint{margin:16px 0 0;font-size:12px;opacity:.6;text-align:center;text-shadow:none}
+/* Einblenden: von unten, aus der Unschärfe, gestaffelt */
+.ps-s.on .ps-in{animation:psIn .8s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--dl,0s)}
+@keyframes psIn{from{opacity:0;transform:translateY(22px);filter:blur(10px)}}
+@keyframes psPopS{from{scale:.3;opacity:0}}
+/* Heute: größte Bausteine */
+.ps-bars{display:flex;flex-direction:column;gap:14px}
+.ps-br .h{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.ps-br .h .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ps-br .h b{font-weight:600;font-variant-numeric:tabular-nums;margin-left:10px}
+.ps-br .ic svg{display:block;width:17px;height:17px;stroke-width:1.8}
+.ps-br .tr{margin-top:6px;height:10px;border-radius:5px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.ps-br .tr i{display:block;height:100%;border-radius:5px;background:color-mix(in srgb,var(--ink) 85%,transparent)}
+.ps-s.on .ps-br .tr i{animation:psGrowX .9s cubic-bezier(.3,1.1,.4,1) both;animation-delay:calc(.45s + var(--i)*.12s)}
+@keyframes psGrowX{from{clip-path:inset(0 100% 0 0 round 5px)}to{clip-path:inset(0 0 0 0 round 5px)}}
+/* Sparquote: Ring mit Glasscheibe */
+.ps-ring{--side:min(calc(var(--W)*.86),290px);position:relative;width:var(--side);height:var(--side);margin:0 auto}
+.ps-ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ps-ring .tk{stroke:rgba(255,255,255,.16);stroke-width:13}
+.ps-ring .arc{filter:drop-shadow(0 0 12px rgba(255,255,255,.35))}
+.ps-ring .arc path{stroke-width:13;stroke-linecap:round}
+.ps-s.on .ps-ring .arc path{animation:psArc 1.4s cubic-bezier(.2,.8,.2,1) .45s both}
+.ps-ring .disc{position:absolute;inset:calc(var(--side)*.1365);border-radius:50%;background:color-mix(in srgb,var(--s) 35%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.45)}
+.ps-s.on .ps-ring .disc{animation:psPopS .8s cubic-bezier(.34,1.45,.64,1) .45s both}
+.ps-ring .lb{position:absolute;inset:0;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.ps-ring .lb span{font-size:calc(var(--side)*.26);font-weight:700;letter-spacing:-.01em}
+.ps-ring .lb small{font-size:calc(var(--side)*.12);font-weight:600;margin-left:2px}
+/* Zinseszins: vier plastische Kugeln */
+.ps-sph{display:flex;align-items:flex-end}
+.ps-sph>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px}
+.ps-sph i{--dm:calc(var(--sz)*min(1.15px,var(--W)/330));width:var(--dm);height:var(--dm);border-radius:50%;
+  background:radial-gradient(ellipse 70% 70% at 32% 28%,#fff 0%,var(--l) 35%,color-mix(in srgb,var(--l),var(--s) 60%) 85%,var(--s) 100%);box-shadow:0 calc(var(--dm)*.12) calc(var(--dm)*.32) color-mix(in srgb,var(--s) 45%,transparent)}
+.ps-s.on .ps-sph i{animation:psPopS .6s cubic-bezier(.34,1.7,.64,1) both,psBob 2.2s ease-in-out infinite alternate;animation-delay:calc(.45s + var(--i)*.22s),calc(1.2s + var(--i)*.3s)}
+@keyframes psBob{from{translate:0 2px}to{translate:0 -4px}}
+.ps-sph b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.ps-sph small{font-size:12px;font-weight:500;opacity:.75}
+/* Ansparen: Zeitstrahl bis zum Phasenende */
+.ps-tl .trk{position:relative;height:64px}
+.ps-tl .ln,.ps-tl .fl{position:absolute;left:0;bottom:4.5px;height:3px;border-radius:2px}
+.ps-tl .ln{right:0;background:color-mix(in srgb,var(--ink) 28%,transparent)}
+.ps-tl .fl{width:calc(var(--m)*100%);background:var(--l)}
+.ps-s.on .ps-tl .fl{animation:psGrowX 1.2s cubic-bezier(.3,.7,.2,1) .45s both}
+.ps-tl .dot{position:absolute;bottom:2.5px;left:calc(var(--x)*100%);width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:color-mix(in srgb,var(--ink) 45%,transparent)}
+.ps-tl .dot.on{background:var(--l)}
+.ps-tl .pl{position:absolute;bottom:-2px;left:calc(var(--m)*100%);width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--l);box-shadow:inset 0 0 0 2px #fff}
+.ps-tl .pl::before{content:'';position:absolute;inset:-7px;border-radius:50%;background:color-mix(in srgb,var(--l) 35%,transparent)}
+.ps-s.on .ps-tl .pl{animation:psFade .3s ease-out 1.45s both}
+.ps-s.on .ps-tl .pl::before{animation:psPulse 1.6s ease-out 1.65s infinite both}
+@keyframes psFade{from{opacity:0}}
+@keyframes psPulse{from{scale:.6;opacity:1}to{scale:1.3;opacity:0}}
+.ps-tl .co{position:absolute;bottom:25px;left:clamp(64px,calc(var(--m)*100%),calc(100% - 64px));translate:-50% 0;transform-origin:bottom;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.94);color:#0b2a22;font-size:14px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:none}
+.ps-s.on .ps-tl .co{animation:psPopS .5s cubic-bezier(.34,1.6,.64,1) 1.6s both}
+.ps-tl .yrs{position:relative;height:16px;margin-top:10px}
+.ps-tl .yrs span{position:absolute;left:calc(var(--x)*100%);translate:-50% 0;font-size:12px;font-weight:500;opacity:.8;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ps-tl .yrs .f{translate:0 0}.ps-tl .yrs .e{translate:-100% 0}
+/* Weiterarbeiten: Arbeitszeit als Blöcke */
+.ps-blk .row{display:flex;gap:10px}
+.ps-blk i{--q:min(72px,calc((var(--W) - 30px)/4));width:var(--q);height:var(--q);border-radius:calc(var(--q)*.24);background:color-mix(in srgb,var(--ink) 12%,transparent);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.ps-blk i.on{background:linear-gradient(135deg,var(--l),var(--b));box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 6px 20px color-mix(in srgb,var(--s) 35%,transparent)}
+.ps-s.on .ps-blk i.on{animation:psPopS .5s cubic-bezier(.34,1.6,.64,1) both;animation-delay:calc(.45s + var(--i)*.18s)}
+.ps-blk span{display:block;margin-top:12px;font-size:15px;font-weight:600;opacity:.85;font-variant-numeric:tabular-nums}
+/* Vorruhestand: Kalenderblatt, der erste freie Montag rot eingekreist */
+.ps-cal{width:calc(var(--W)*1.02);box-sizing:border-box;padding:20px;border-radius:22px;background:#fbf6f4;color:#5a4a55;text-shadow:none;box-shadow:0 16px 48px color-mix(in srgb,var(--s) 35%,transparent);transform-origin:top left;transform:translate(12px,30px) rotate(-12deg)}
+.ps-s.on .ps-cal{animation:psCal .9s cubic-bezier(.3,1.2,.45,1) .45s both}
+@keyframes psCal{from{opacity:0;transform:translate(calc(var(--W)*.6),120px) rotate(-24deg)}}
+.ps-cal .t{display:flex;align-items:baseline;gap:6px;margin-bottom:10px;font-size:22px;color:#2a1e28}
+.ps-cal .t b{font-weight:700}.ps-cal .t span{font-weight:300}
+.ps-cal .g{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px}
+.ps-cal .g .h{font-size:10px;font-weight:600;letter-spacing:.6px;opacity:.7;text-align:center}
+.ps-cal .g span:not(.h){position:relative;height:calc((var(--W)*1.02 - 40px)/7*.82);display:grid;place-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.ps-cal .g .hl{color:#e5383b;font-weight:700}
+.ps-cal .hl svg{position:absolute;left:2.5%;top:2.5%;width:95%;height:95%;overflow:visible;rotate:-14deg}
+.ps-cal .hl ellipse{stroke:#e5383b;stroke-width:2.4;vector-effect:non-scaling-stroke;stroke-dasharray:100 100}
+.ps-s.on .ps-cal .hl ellipse{animation:psDraw .7s ease-in-out 1.35s both}
+@keyframes psDraw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+/* Rente: zwei Säulen */
+.ps-cols{--H:190px;display:flex;align-items:flex-end;gap:22px;height:calc(var(--H) + 64px)}
+.ps-cols>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px}
+.ps-cols b{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.ps-cols .c1 b{opacity:.8}
+.ps-cols i{width:100%;height:max(8px,calc(var(--H)*var(--sh)));border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 8px 28px color-mix(in srgb,var(--s) 35%,transparent)}
+.ps-cols .c0 i{background:linear-gradient(rgba(255,255,255,.95),var(--l))}
+.ps-cols .c1 i{background:linear-gradient(color-mix(in srgb,var(--l) 55%,transparent),color-mix(in srgb,var(--s) 60%,transparent))}
+.ps-cols span{font-size:13px;font-weight:500;opacity:.85;text-align:center}
+.ps-s.on .ps-cols i{animation:psGrowY .9s cubic-bezier(.3,1.15,.4,1) both;animation-delay:calc(.45s + var(--i)*.2s)}
+@keyframes psGrowY{from{clip-path:inset(98% 0 0 0 round 16px)}to{clip-path:inset(0 0 0 0 round 16px)}}
+/* Börse: 100 Punkte, die Welle füllt „Geld reicht“ diagonal */
+.ps-dots{--side:min(calc(var(--W)*.62),230px);width:var(--side);display:grid;grid-template-columns:repeat(10,1fr);gap:calc(var(--side)*.03)}
+.ps-dots i{aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.ps-dots i.y{background:#8dffb8;box-shadow:0 0 8px rgba(141,255,184,.55)}
+.ps-s.on .ps-dots i{animation:psPopS .45s cubic-bezier(.34,1.6,.64,1) both;animation-delay:calc(.45s + var(--k)*35ms)}
+.ps-cap{display:block;margin-top:14px;font-size:11px;font-weight:600;letter-spacing:1.2px;opacity:.8}
+/* Große Momente */
+.ps-mom{display:flex;flex-direction:column;gap:10px}
+.ps-mom>div,.ps-tips li{background:color-mix(in srgb,var(--s) 45%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);text-shadow:none}
+.ps-mom>div{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;font-size:17px}
+.ps-mom .ic{flex:0 0 34px;height:34px;border-radius:11px;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.ps-mom .ic svg{width:18px;height:18px;stroke-width:1.8}
+.ps-mom b{font-weight:700;font-variant-numeric:tabular-nums}
+.ps-mom .n{flex:1;min-width:0;font-weight:500}
+.ps-mom em{font-style:normal;font-weight:600;opacity:.9;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ps-s.on .ps-mom>div{animation:psSlide .6s cubic-bezier(.3,1,.4,1) both;animation-delay:calc(.45s + var(--i)*.12s)}
+@keyframes psSlide{from{translate:40px 0;opacity:0}}
+/* Einschätzung: Tacho mit Ziel-Marke, bis zu drei Punkte, Hinweis */
+.ps-gauge{display:block;width:190px;height:auto;overflow:visible}
 .ps-gauge path{fill:none;stroke-width:14;stroke-linecap:round}
-.ps-gauge .bg{stroke:rgba(255,255,255,.22)}
-.ps-gauge .fg{stroke:#fff}
-.ps-s.on .ps-gauge .fg{animation:psArc 1.2s cubic-bezier(.2,.7,.2,1) .3s both}
+.ps-gauge .bg{stroke:color-mix(in srgb,var(--ink) 22%,transparent)}
+.ps-gauge .fg{stroke:var(--ink)}
+.ps-s.on .ps-gauge .fg{animation:psArc 1.3s cubic-bezier(.2,.8,.2,1) .45s both}
 @keyframes psArc{from{stroke-dasharray:0 100}}
 .ps-gauge line{stroke:#ffe066;stroke-width:3.5;stroke-linecap:round}
-.ps-gauge text{fill:#fff;font-size:30px;font-weight:300;text-anchor:middle;font-variant-numeric:tabular-nums}
-.ps-gl{margin:2px 0 0;font-size:12.5px;opacity:.85}
-.ps-gl::before{content:'';display:inline-block;width:10px;height:3px;border-radius:2px;background:#ffe066;margin-right:6px;vertical-align:3px}
+.ps-gauge text{fill:var(--ink);stroke:none;font-size:32px;font-weight:700;text-anchor:middle;font-variant-numeric:tabular-nums}
+.ps-gl{display:flex;align-items:center;gap:6px;margin:2px 0 0;font-size:12.5px;font-weight:500;opacity:.85}
+.ps-gl::before{content:'';width:10px;height:3px;border-radius:2px;background:#ffe066}
 .ps-tips{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:8px}
-.ps-tips li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.38;padding:8px 11px;border-radius:12px;background:rgba(255,255,255,.14)}
-.ps-tips i{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:600;text-shadow:none;background:#fff;color:var(--c1)}
+.ps-tips li{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border-radius:14px;font-size:15px;line-height:1.4}
+.ps-tips i{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--s)}
+.ps-tips i svg{width:11px;height:11px;stroke-width:3.2}
 .ps-tips li.todo i{background:#ffe066;color:#3a2a00}
-.ps-s.on .ps-tips li{animation:psIn .5s cubic-bezier(.2,.7,.2,1) both}.ps-s.on .ps-tips li:nth-child(1){animation-delay:.7s}.ps-s.on .ps-tips li:nth-child(2){animation-delay:.9s}.ps-s.on .ps-tips li:nth-child(3){animation-delay:1.1s}
+.ps-s.on .ps-tips li{animation:psIn .6s cubic-bezier(.3,1,.4,1) both;animation-delay:calc(.95s + var(--i)*.12s)}
 .ps-fine{margin:12px 0 0;font-size:12px;opacity:.75}
-@media (max-height:720px){.ps-s{padding-top:84px}.ps-emo{font-size:46px;margin-bottom:10px}.ps-big{font-size:clamp(34px,10vw,48px)}.ps-t{font-size:16px;margin-top:12px}.ps-joke{font-size:13.5px;margin-top:12px}.ps-viz{margin-top:20px}.ps-gauge{width:140px}.ps-tips li{font-size:14px;padding:6px 10px}.ps-dots{max-width:160px;gap:4px}.ps-snow{transform:scale(.85);transform-origin:left bottom}}
-.ps-list b{font-weight:500;font-variant-numeric:tabular-nums}
-.ps-list em{font-style:normal;opacity:.85;font-variant-numeric:tabular-nums}
-.ps-again{border:none;border-radius:999px;padding:12px 20px;font:inherit;font-size:15px;font-weight:500;background:#f6f2ec;color:#121211;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.ps-s.on .ps-k,.ps-s.on .ps-big,.ps-s.on .ps-t,.ps-s.on .ps-joke,.ps-s.on .ps-viz,.ps-s.on .ps-dots i,.ps-s.on .ps-emo,.ps-s.on .ps-stk i,.ps-s.on .ps-bar i,.ps-s.on .ps-list li,.ps-s.on .ps-snow div,.ps-s.on .ps-gauge .fg,.ps-s.on .ps-tips li,.ps-s.on::before,.ps-s.on::after{animation:none}}
+/* Kurz gesagt: heller Knopf schließt, darunter „Nochmal ansehen“ */
+.ps-out{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:40px}
+.ps-s.on .ps-out{animation:psIn .7s cubic-bezier(.3,1,.4,1) .45s both}
+.ps-out .pri{width:100%;min-height:58px;padding:0 24px;border:none;border-radius:999px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.92);color:color-mix(in srgb,var(--s),#000 35%);font:inherit;font-size:17px;font-weight:600;text-shadow:none;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.ps-out .pri svg{width:16px;height:16px;stroke-width:2.4}
+.ps-out .ag{display:flex;align-items:center;gap:8px;padding:10px 16px;border:none;background:none;color:inherit;font:inherit;font-size:15px;font-weight:500;opacity:.9;cursor:pointer}
+.ps-out .ag svg{width:16px;height:16px;stroke-width:2}
+.ps-out button:active{opacity:.75}
+@container (max-height:719.98px){
+  .ps-c{padding-top:calc(env(safe-area-inset-top) + 70px)}
+  .ps-title{font-size:min(46px,calc(var(--W)*.14))}.ps-title.short{font-size:min(64px,calc(var(--W)*.2))}
+  .ps-count{font-size:min(70px,calc(var(--W)*.22))}.ps-count.pct{font-size:min(130px,calc(var(--W)*.42))}
+  .ps-sub{font-size:17px}.ps-sub.prom{font-size:min(36px,calc(var(--W)*.11))}
+  .ps-t{font-size:16px;margin-top:12px}.ps-t.big{font-size:21px}
+  .ps-art{margin-top:22px}
+  .ps-ring{--side:min(calc(var(--W)*.86),240px)}
+  .ps-cols{--H:150px}
+  .ps-out{margin-top:10px}
+}
+@media (prefers-reduced-motion:reduce){.ps-s,.ps-s *,.ps-s *::before,.ps-s *::after{animation:none!important}.ps-s,.ps-s.on{transition:none}}
 
 /* Prognose */
 #page-lifetime>.app-content{display:block}
@@ -7405,8 +7501,8 @@ function _backupDone(){try{localStorage.setItem(BACKUP_KEY,new Date().toISOStrin
 function exportBackup(){
   try{
     if(!_resolvePendingEdits(exportBackup))return;
-    const now=new Date(),day=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
-    const doc=appStorage.exportBackup(now),name='master_export_'+day+'.json';
+    /* Fester Dateiname ohne Datum: jede neue Sicherung ersetzt die vorige (Zeitpunkt steht in exportedAt) */
+    const doc=appStorage.exportBackup(new Date()),name='master_export.json';
     /* iPhone/iPad: Teilen-Menü (z. B. „In Dateien sichern“), sonst Download. Nur die Datei teilen:
        Titel oder Text legt iOS beim Sichern als zusätzliche Textdatei ab. */
     const touch=!!(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches);
@@ -12918,7 +13014,7 @@ const _ltMarkerPlugin={
 
 /* ══ Partner-Story: der Lebensplan als Folge kurzer Stories (wie ein Jahresrückblick), für jemanden ohne Finanzwissen ══
    Tippen rechts = weiter, links = zurück, gedrückt halten = Pause, nach unten wischen oder × = schließen.
-   16.10.2026: bunter und einfacher. Je Story ein Bild (Emoji), eine kurze Erklärung und ab und zu ein Witz (joke);
+   16.10.2026: bunter und einfacher. Je Story ein Symbol (PS_ICONS, Strich wie die App), eine kurze Erklärung und ab und zu ein Witz (joke);
    neu „Der Trick mit dem Zinseszins“ und „Unsere Einschätzung“ (Stufe aus Erfolgschance und Sicherheitsziel, Tacho,
    bis zu drei Punkte: Aufhören, Sparquote, Notgroschen, Schuldenfrei). Keine Anlageberatung, nur eine Rechnung. */
 const PS_DUR=7000;
@@ -12952,12 +13048,32 @@ function _psData(){
   return{s,plan,mc,b,real,yearAt,currentAge,income,spend,rate,save,cash,rReal,net:plan.latestNet,liab:c.liab||0,parts,events,payoff,empty,
     retireAge:_ltCalcCache?_ltCalcCache.retireAge:null,pct:Math.round(mc.success*100)};
 }
-const PS_CAT_EMO={cash:'🏦',etf:'📈',stock:'📈',bitcoin:'🪙',crypto:'🪙',metal:'🥇',realEstate:'🏠',vehicle:'🚗',bav:'🛡️',illiquid:'📦',other:'📦'};
-function _psEventEmo(e){
+/* Eigene Strich-Symbole im Stil der App (24er-Raster wie V2_ICONS; .f = gefüllt); 16.10.2026 statt Emojis */
+const PS_ICONS={
+  coins:'<ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 10v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4"/><path d="M5 14v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4"/>',
+  piggy:'<path d="M5 12.5C5 9 8 6.5 12 6.5c1.6 0 3 .4 4.2 1.1L18.5 6v3.2c.6.6 1 1.3 1.3 2.1H21v3h-1.4c-.5 1-1.3 1.8-2.3 2.4V20h-3v-1.6c-.4.1-.9.1-1.3.1h-1c-.5 0-1-.1-1.5-.2V20h-3v-2.6C5.9 16.2 5 14.5 5 12.5z"/><path d="M10 9.2h3"/><path d="M5 11.5c-1.2 0-2-.6-2-1.6"/><circle class="f" cx="15.6" cy="10.6" r=".9"/>',
+  sprout:'<path d="M12 21v-9"/><path d="M12 12C12 8 9.5 5.5 5 5.5c0 4 2.5 6.5 7 6.5z"/><path d="M12 14.5c0-3.5 2.4-6 6.5-6 0 3.5-2.4 6-6.5 6z"/><path d="M8 21h8"/>',
+  briefcase:'<rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/><path d="M3.5 12.5h17"/><path d="M11 12.5v2h2v-2"/>',
+  suncloud:'<circle cx="8.5" cy="8.5" r="3"/><path d="M8.5 2.5v1.3M2.5 8.5h1.3M4.3 4.3l.9.9M12.7 4.3l-.9.9"/><path d="M9 20h8.5a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.3 1.3A2.9 2.9 0 0 0 9 20z"/>',
+  beach:'<path d="M3.5 12.5a8.5 8.5 0 0 1 17 0z"/><path d="M8 12.5c0-4 1.8-7.5 4-8.5 2.2 1 4 4.5 4 8.5"/><path d="M12 12.5 10.2 20"/><path d="M3 20.5h18"/>',
+  sunset:'<path d="M3 17h18"/><path d="M7 17a5 5 0 0 1 10 0"/><path d="M12 7.5v2M5.6 10.6 7 12M18.4 10.6 17 12M2.5 14h2M19.5 14h2"/><path d="M8 20.5h8"/>',
+  dice:'<rect x="4" y="4" width="16" height="16" rx="3.5"/><circle class="f" cx="8.5" cy="8.5" r="1.2"/><circle class="f" cx="15.5" cy="8.5" r="1.2"/><circle class="f" cx="12" cy="12" r="1.2"/><circle class="f" cx="8.5" cy="15.5" r="1.2"/><circle class="f" cx="15.5" cy="15.5" r="1.2"/>',
+  calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="m9 14.5 2 2 4-4"/>',
+  cup:'<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5c-.6.8-.6 1.7 0 2.5M12 3.5c-.6.8-.6 1.7 0 2.5"/><path d="M4 21h13"/>',
+  plane:'<path d="M20.5 3.5 3.5 10.5l6.5 2.5 2.5 6.5z"/><path d="m10 13 4-4"/>',
+  ring:'<circle cx="12" cy="15" r="5.5"/><path d="M9.5 6.5 12 3.5l2.5 3L12 9.5z"/>',
+  cap:'<path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5v-4"/><path d="M21.5 9.5v5"/>',
+  gift:'<rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M3 7.5h18V10H3zM12 7.5V20"/><path d="M12 7.5C10.5 4.5 7.5 4 7.5 6s3 1.5 4.5 1.5c1.5 0 4.5.5 4.5-1.5s-3-1.5-4.5 1.5z"/>',
+  check:'<circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.3 2.5 2.5 5-5.3"/>',
+  star:'<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>'
+};
+function _psIco(k){return `<svg viewBox="0 0 24 24">${PS_ICONS[k]||V2_ICONS[k]||PS_ICONS.star}</svg>`;}
+/* Symbol eines Ereignisses nach dem Namen; Zuflüsse ohne Treffer als Geschenk */
+function _psEventIcon(e){
   const n=String(e.name||'').toLowerCase();
-  const hit=[[/auto|wagen|fahrzeug|\bcar\b/,'🚗'],[/urlaub|reise|travel|trip|holiday/,'✈️'],[/hochzeit|wedding/,'💍'],[/haus|wohnung|immobil|umbau|renovier|küche|dach|garten|house|home|flat/,'🏠'],
-    [/studium|schule|ausbildung|\buni|study|college/,'🎓'],[/kind|baby|child/,'👶'],[/erb|schenkung|inherit|gift/,'🎁'],[/abfindung|bonus|verkauf|sale/,'💼']].find(([re])=>re.test(n));
-  return hit?hit[1]:e.from===''?'🎁':'✨';
+  const hit=[[/auto|wagen|fahrzeug|\bcar\b/,'car'],[/urlaub|reise|travel|trip|holiday/,'plane'],[/hochzeit|wedding/,'ring'],[/haus|wohnung|immobil|umbau|renovier|küche|dach|garten|house|home|flat/,'house'],
+    [/studium|schule|ausbildung|\buni|study|college/,'cap'],[/kind|baby|child/,'people'],[/erb|schenkung|inherit|gift/,'gift'],[/abfindung|bonus|verkauf|sale/,'briefcase']].find(([re])=>re.test(n));
+  return hit?hit[1]:e.from===''?'gift':'star';
 }
 /* Einschätzung: 0 sehr entspannt, 1 auf Kurs, 2 knapp dran, 3 da geht noch was */
 function _psVerdict(pct,target){return pct>=Math.min(98,target+8)?0:pct>=target?1:pct>=target-15?2:3;}
@@ -12965,6 +13081,90 @@ function _psGauge(pct,target){
   const a=Math.PI*(1-target/100),p=(r,k)=>(k?96-r*Math.sin(a):100+r*Math.cos(a)).toFixed(1);
   return `<svg class="ps-gauge" viewBox="0 -8 200 112" aria-hidden="true"><path class="bg" d="M12 96A88 88 0 0 1 188 96" pathLength="100"/><path class="fg" d="M12 96A88 88 0 0 1 188 96" pathLength="100" style="stroke-dasharray:${Math.max(0,Math.min(100,pct))} 100"/>`
     +`<line x1="${p(76,0)}" y1="${p(76,1)}" x2="${p(102,0)}" y2="${p(102,1)}"/><text x="100" y="90">${pct} %</text></svg>`;
+}
+/* 05.11.2026: Story im Design der iOS-App (PartnerStoryPresentation.Screen, PartnerStoryView): Farbwelt, Stichwort,
+   Überschrift, große Zahl, Untertitel, Text und Grafik. Zahlen aus derselben Rechnung wie die Felder oben (kicker, big,
+   text, viz bleiben die bisherige Fassung); die Witz-Zeilen entfallen in der Anzeige.
+   Farbwelt: Verlauf oben links → Mitte → unten rechts, Licht und Schatten der Kugeln, dunkle Schrift (Gelb, Limette). */
+const PS_MOODS={
+  violet:['#5b12d6','#b21fd0','#ff5fa2','#ffa6da','#7414c8'],sun:['#ffe15a','#ffaa45','#ff5e8e','#fff3b0','#ff6a7e','#2a0a2e'],
+  ember:['#f0322b','#ff6a2b','#ff7aa6','#ffc7a6','#d8173a'],ocean:['#0a1c96','#1c5cf0','#38ccff','#a8ebff','#1a48dc'],
+  mint:['#095446','#16a276','#c4f46a','#ddffa2','#12906a'],lime:['#e2f76e','#a6de3e','#1f6b33','#f4ffb8','#4ba22f','#10260c'],
+  coral:['#ff4558','#ff83a6','#c7a6ff','#ffd8ea','#ff4f82'],sky:['#1230c8','#3a70ff','#8458ff','#c4d6ff','#2c55ee'],
+  aurora:['#a8ea4c','#2f9ad6','#1b2fb4','#d9ff9c','#2557de'],alarm:['#4d1431','#a8255e','#f0508a','#ffb0cc','#8e1c50'],
+  magenta:['#7a1258','#c4287f','#ff78bc','#ffc2e2','#a81c6e'],forest:['#0a5e35','#1e9e5a','#5fe39a','#c8ffdc','#15814a'],
+  lagoon:['#08506e','#168fa6','#4ad6d6','#bff6f4','#13798f'],amber:['#8a4400','#d47a12','#ffc04e','#ffe6a8','#b8620a'],
+  rose:['#861f25','#d4473a','#ff8a66','#ffcbb8','#b5302c'],plum:['#2a0a5e','#8a16b8','#ff62a8','#f7b0e8','#6c14b6']
+};
+/* Anteil für Maße (0…1); ohne Nenner 0 */
+function _psShare(p,w){return w>0?Math.min(1,Math.max(0,p/w)):0;}
+/* Jahreszahlen des Zeitstrahls: Start, Phasenende und Ende, dazwischen je die Mitte (wenn Platz ist) */
+function _psTicks(from,marker,to){
+  if(!(to>from))return[{y:from,x:0}];
+  const ys=[from,marker,to];
+  if(marker-from>=6)ys.push(Math.floor((from+marker)/2));
+  if(to-marker>=6)ys.push(Math.floor((marker+to)/2));
+  return[...new Set(ys)].sort((a,b)=>a-b).map(y=>({y,x:_psShare(y-from,to-from)}));
+}
+/* Kalenderblatt des Monats, in dem die Arbeit endet (Monat aus dem Nachkommateil des Alters); markiert ist der erste Montag */
+function _psMonth(birthYear,age){
+  const pt=birthYear+age,y=Math.floor(pt+1e-9),m=Math.min(12,Math.max(1,Math.floor((pt-y)*12+1e-9)+1));
+  const lead=(new Date(Date.UTC(y,m-1,1)).getUTCDay()+6)%7,days=new Date(Date.UTC(y,m,0)).getUTCDate();
+  const names=L(MONTH_FULL,['January','February','March','April','May','June','July','August','September','October','November','December']);
+  return{name:names[m-1],year:y,lead,days,hl:(7-lead)%7+1};
+}
+function _psArt(a){
+  const ok='<path d="m6 12.5 4 4 8-9"/>',todo='<path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/>';
+  switch(a.k){
+    case'bars':return`<div class="ps-bars">${a.bars.map((x,i)=>`<div class="ps-br" style="--i:${i}"><div class="h"><span class="ic" aria-hidden="true">${_v2Icon(x.name)}</span><span class="n">${escHTML(x.name)}</span><b>${x.v}</b></div><div class="tr"><i style="width:${x.w}%"></i></div></div>`).join('')}</div>`;
+    case'ring':return`<div class="ps-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tk" cx="50" cy="50" r="43.5"/></svg>`
+      +`<svg class="arc" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="psRingG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="var(--l)" style="stop-color:var(--l)"/></linearGradient></defs>`
+      +`<path d="M50 6.5A43.5 43.5 0 1 1 49.99 6.5" pathLength="100" stroke="url(#psRingG)" style="stroke-dasharray:${a.p} 100"/></svg><div class="disc"></div><div class="lb"><p style="margin:0"><span>${a.p}</span><small>%</small></p></div></div>`;
+    case'spheres':return`<div class="ps-sph">${a.balls.map((x,i)=>`<div style="--i:${i}"><i style="--sz:${x.size}"></i><b>${x.v}</b><small>${x.y}</small></div>`).join('')}</div>`;
+    case'timeline':{const t=a.line,n=t.ticks.length;
+      return`<div class="ps-tl" style="--m:${t.m.toFixed(4)}"><div class="trk"><i class="ln"></i><i class="fl"></i>${t.ticks.map(x=>`<i class="dot${x.x<=t.m+1e-6?' on':''}" style="--x:${x.x.toFixed(4)}"></i>`).join('')}<i class="pl"></i>${t.co?`<span class="co">${t.co}</span>`:''}</div>`
+        +`<div class="yrs">${t.ticks.map((x,k)=>`<span class="${k===0?'f':k===n-1?'e':''}" style="--x:${x.x.toFixed(4)}">${x.y}</span>`).join('')}</div></div>`;}
+    case'blocks':return`<div class="ps-blk"><div class="row">${Array.from({length:a.n},(_,i)=>`<i class="${i<a.on?'on':''}" style="--i:${i}"></i>`).join('')}</div><span>${a.label}</span></div>`;
+    case'calendar':{const c=a.m,rows=Math.ceil((c.lead+c.days)/7);let cells='';
+      for(let k=0;k<rows*7;k++){const day=k-c.lead+1;
+        cells+=day<1||day>c.days?'<span></span>':day===c.hl?`<span class="hl">${day}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="50" ry="50" pathLength="100"/></svg></span>`:`<span>${day}</span>`;}
+      return`<div class="ps-cal" aria-hidden="true"><div class="t"><b>${c.name}</b><span>${c.year}</span></div><div class="g">${L(['MO','DI','MI','DO','FR','SA','SO'],['MO','TU','WE','TH','FR','SA','SU']).map(x=>`<span class="h">${x}</span>`).join('')}${cells}</div></div>`;}
+    case'columns':return`<div class="ps-cols">${a.cols.map((x,i)=>`<div class="c${i}" style="--i:${i}"><b>${x.v}</b><i style="--sh:${x.sh.toFixed(4)}"></i><span>${x.label}</span></div>`).join('')}</div>`;
+    case'dots':return`<div class="ps-dots" aria-hidden="true">${Array.from({length:100},(_,i)=>`<i class="${i<a.yes?'y':'n'}" style="--k:${Math.floor(i/10)+i%10}"></i>`).join('')}</div><span class="ps-cap">${a.cap}</span>`;
+    case'moments':return`<div class="ps-mom">${a.items.map((x,i)=>`<div style="--i:${i}"><span class="ic" aria-hidden="true">${_psIco(x.ico)}</span><b>${x.year}</b><span class="n">${escHTML(x.name)}</span><em>${x.amt}</em></div>`).join('')}</div>`;
+    case'verdict':return`<div class="ps-verdict">${_psGauge(a.p,a.t)}<p class="ps-gl">${a.label}</p><ul class="ps-tips">${a.tips.map((x,i)=>`<li class="${x.ok?'ok':'todo'}" style="--i:${i}"><i aria-hidden="true"><svg viewBox="0 0 24 24">${x.ok?ok:todo}</svg></i><span>${x.t}</span></li>`).join('')}</ul><p class="ps-fine">${a.fine}</p></div>`;
+    case'outro':return`<div class="ps-out"><button type="button" class="pri" data-ps-close>${a.primary}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>`
+      +`<button type="button" class="ag" data-ps-again><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v4h4"/></svg>${a.again}</button></div>`;
+  }
+  return'';
+}
+/* Eine Story im neuen Design; Reihenfolge wie in der App: Stichwort, Überschrift, Zahl, Untertitel, Text, Grafik, Hinweis */
+function _psScreenHTML(c,first){
+  const M=PS_MOODS[c.mood]||PS_MOODS.violet,ink=M[5]||'#fbf8f4';
+  let h=`<p class="ps-k ps-in" style="--dl:.05s">${c.kicker}</p>`;
+  if(c.title){
+    const arrow=/\s→\s/.test(c.title),multi=c.title.includes('\n'),short=c.title.length<=16||arrow;
+    const body=arrow?(([p0,...rest])=>`${p0}<svg class="ps-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><br>${rest.join(' → ')}`)(c.title.split(/\s→\s/)):c.title.replace(/\n/g,'<br>');
+    h+=`<h2 class="ps-title ps-in${short?' short':''}${multi?' multi':''}${arrow?' arrow ps-fit':''}${!arrow&&!multi&&!/\s/.test(c.title)?' ps-fit':''}" style="--dl:.12s">${body}</h2>`;
+  }
+  if(c.count)h+=`<p class="ps-count ps-fit ps-in${c.count.u==='%'?' pct':''}${c.title?'':' first'}" style="--dl:.2s"><span data-ps-count="${c.count.v}"${c.count.u?` data-ps-unit="${c.count.u}"`:''}></span></p>`;
+  if(c.sub)h+=`<p class="ps-sub ps-in${c.prom?' prom':''}" style="--dl:.26s">${c.sub}</p>`;
+  if(c.text)h+=`<p class="ps-t ps-in${c.count&&!c.title&&!c.sub?' big':''}" style="--dl:.34s">${c.text}</p>`;
+  const art=c.art&&c.art.k!=='none'&&c.art.k!=='intro'?_psArt(c.art):'';
+  if(art)h+=`<div class="ps-art ps-in" style="--dl:.42s">${art}</div>`;
+  h+='<div class="ps-sp"></div>';
+  if(c.note)h+=`<p class="ps-note ps-in" style="--dl:.6s">${c.note}</p>`;
+  if(first)h+=`<p class="ps-hint" aria-hidden="true">${L('Tippen: weiter · links: zurück · halten: Pause','Tap: next · left: back · hold: pause')}</p>`;
+  return`<section class="ps-s${M[5]?' ps-dark':''}" data-ink="${ink}" style="--a:${M[0]};--b:${M[1]};--d:${M[2]};--l:${M[3]};--s:${M[4]};--ink:${ink}" aria-hidden="true">`
+    +`<div class="ps-bg" aria-hidden="true"><i class="ps-orb o1"></i><i class="ps-orb o2"></i><i class="ps-orb o3"></i></div><div class="ps-c">${h}</div></section>`;
+}
+/* Große Überschriften ohne Leerzeichen und Zahlen nie umbrechen, sondern verkleinern (bis 40 %) */
+function _psFit(sec){
+  sec.querySelectorAll('.ps-fit').forEach(el=>{
+    el.style.fontSize='';
+    let f=parseFloat(getComputedStyle(el).fontSize);const min=f*.4;
+    while(el.scrollWidth>el.clientWidth+1&&f>min){f*=.94;el.style.fontSize=f+'px';}
+  });
 }
 function _psSlides(){
   const d=_psData();if(!d)return[];
@@ -12975,76 +13175,121 @@ function _psSlides(){
   const bar=hl=>`<div class="ps-time">${_phaseBarHTML(b).replace('class="lp-bar"','class="lp-bar ps-hl-'+hl+'"')}</div>`;
   const ok=d.mc.success>=s.safety/100;
   const slides=[];
+  /* Story im neuen Design (siehe _psScreenHTML) */
+  const S=(mood,kicker,o)=>Object.assign({mood,kicker,title:'',count:null,sub:'',prom:false,text:'',note:'',art:{k:'none'}},o);
+  const y0=new Date().getFullYear();
   slides.push({bg:['#4a23b8','#ff4f9a'],kicker:L('Partner-Story','Partner story'),big:L('Euer Plan bis ','Your plan until ')+plan.horizonAge,
     text:L('In ein paar Bildern: wo ihr heute steht, wie es weitergeht und ob das Geld reicht. Alle Beträge in heutiger Kaufkraft – so, wie sich 1 € heute anfühlt.','In a few pictures: where you stand today, what comes next and whether the money lasts. All amounts in today\'s money – what 1 € feels like now.'),
     joke:L('Versprochen: keine Fachbegriffe, keine Formeln, kein Quiz am Ende.','Promise: no jargon, no formulas, no quiz at the end.'),
-    viz:`<div class="ps-hero"><img class="ps-logo" src="logo-a.png?v=1" alt=""><span class="ps-stk" aria-hidden="true"><i>💶</i><i>🏡</i><i>🌴</i><i>☕</i></span></div>`});
+    viz:`<div class="ps-hero"><img class="ps-logo" src="logo-a.png?v=1" alt=""><span class="ps-stk" aria-hidden="true"><i>${_psIco('coins')}</i><i>${_psIco('house')}</i><i>${_psIco('sunset')}</i><i>${_psIco('cup')}</i></span></div>`});
+  slides.at(-1).scr=S('violet',L('Partner-Story','Partner story'),{title:L('Euer Plan bis ','Your plan until ')+plan.horizonAge,
+    text:L('In ein paar Bildern: wo ihr heute steht, wie es weitergeht und ob das Geld reicht.','In a few pictures: where you stand today, how it goes on and whether the money lasts.'),
+    note:L('Alle Beträge in heutiger Kaufkraft.','All amounts in today\'s purchasing power.'),art:{k:'intro'}});
   const top=d.parts.slice(0,3),max=Math.max(1,...top.map(x=>x.v));
-  slides.push({bg:['#08715f','#2fd39a'],emo:'💰',kicker:L('Heute','Today'),big:`<span data-ps-count="${Math.round(d.net)}"></span>`,
+  slides.push({bg:['#08715f','#2fd39a'],ico:'coins',kicker:L('Heute','Today'),big:`<span data-ps-count="${Math.round(d.net)}"></span>`,
     text:L('So viel gehört euch heute: Konten, Depots, Wohnung und alles andere'+(d.liab>0?' – Kredite ('+fm(d.liab)+') schon abgezogen.':'.'),'This is what you own today: accounts, investments, home and everything else'+(d.liab>0?' – loans ('+fm(d.liab)+') already subtracted.':'.')),
-    joke:d.net>=2000?L(`Das sind rund ${num(Math.round(d.net/2))} Kugeln Eis 🍦 – bitte nicht alle auf einmal.`,`That's about ${num(Math.round(d.net/2))} scoops of ice cream 🍦 – please not all at once.`):'',
-    viz:top.length?`<div class="ps-bars">${top.map((x,i)=>`<div class="ps-bar ps-c${i}"><span><em aria-hidden="true">${PS_CAT_EMO[x.cat]||'📦'}</em>${escHTML(x.name)}</span><i style="width:${(x.v/max*100).toFixed(1)}%"></i><b>${fc(x.v)}</b></div>`).join('')}</div>`:''});
+    joke:d.net>=2000?L(`Das sind rund ${num(Math.round(d.net/2))} Kugeln Eis – bitte nicht alle auf einmal.`,`That's about ${num(Math.round(d.net/2))} scoops of ice cream – please not all at once.`):'',
+    viz:top.length?`<div class="ps-bars">${top.map((x,i)=>`<div class="ps-bar ps-c${i}"><span><span class="ps-bi" aria-hidden="true">${_v2Icon(x.name)}</span>${escHTML(x.name)}</span><i style="width:${(x.v/max*100).toFixed(1)}%"></i><b>${fc(x.v)}</b></div>`).join('')}</div>`:''});
+  {const bars=top.map(x=>({name:x.name,w:+(x.v/max*100).toFixed(1),v:fc(x.v)}));
+    slides.at(-1).scr=S('sun',L('Heute','Today'),{title:L('Das habt ihr schon aufgebaut.','This is what you have already built.'),count:{v:Math.round(d.net)},
+      text:d.liab>0?L('Euer Vermögen. Kredite (','Your wealth. Loans (')+fm(d.liab)+L(') bereits abgezogen.',') already deducted.'):L('Euer Vermögen: Konten, Depots und alles andere.','Your wealth: accounts, portfolios and everything else.'),
+      art:bars.length?{k:'bars',bars}:{k:'none'}});}
   if(d.save>0){
     const q=d.rate>0&&d.income>0?Math.round(d.rate*100):null;
-    slides.push({bg:['#d2461b','#ffb02e'],emo:'🐷',kicker:L('Jeden Monat','Every month'),big:`<span data-ps-count="${Math.round(d.save)}"></span>`,
+    slides.push({bg:['#d2461b','#ffb02e'],ico:'piggy',kicker:L('Jeden Monat','Every month'),big:`<span data-ps-count="${Math.round(d.save)}"></span>`,
       text:L('legt ihr zur Seite'+(q!=null?' – '+q+' % von '+fm(d.income)+' Einnahmen':'')+'. Das ist der Motor für alles, was jetzt kommt.','is what you put aside'+(q!=null?' – '+q+' % of '+fm(d.income)+' income':'')+'. This is the engine for everything that follows.'),
-      joke:L('Sparen ist wie Zähneputzen: unspektakulär, aber die Zukunft lächelt zurück. 😁','Saving is like brushing your teeth: unspectacular, but your future smiles back. 😁'),
+      joke:L('Sparen ist wie Zähneputzen: unspektakulär, aber die Zukunft lächelt zurück.','Saving is like brushing your teeth: unspectacular, but your future smiles back.'),
       viz:q!=null?`<div class="ps-ring" style="--p:${Math.min(100,q)}"><b>${q} %</b></div>`:''});
+    slides.at(-1).scr=S('ember',L('Jeden Monat','Every month'),{count:{v:Math.round(d.save)},sub:L('legt ihr zur Seite.','you put aside.'),prom:true,
+      text:q!=null?L(`Das sind ${q} % von `,`That is ${q} % of `)+fm(d.income)+L(' Einnahmen.',' income.'):L('Das ist der Motor für alles, was jetzt kommt.','This is the engine for everything that follows.'),
+      art:q!=null?{k:'ring',p:Math.min(100,q)}:{k:'none'}});
   }
   /* Zinseszins bis zum Arbeitsende (mindestens drei Jahre, spürbare Rendite nach Inflation) */
   {const y0=new Date().getFullYear(),ny=yearAt(b[2])-y0,r=d.rReal;
     if(ny>=3&&r>=0.005){
       const F=Math.pow(1+r,ny),pts=[0,1,2,3].map(k=>{const yrs=Math.round(ny*k/3);return{y:y0+yrs,v:Math.pow(1+r,yrs)};});
       const sz=v=>Math.round(28+68*(Math.sqrt(v)-1)/Math.max(1e-9,Math.sqrt(F)-1));
-      slides.push({bg:['#1640b8','#2fc6ea'],emo:'⛄',kicker:L('Der Trick mit dem Zinseszins','The compound interest trick'),big:nb(`1 € → ${num(F,2)} €`),
+      slides.push({bg:['#1640b8','#2fc6ea'],ico:'sprout',kicker:L('Der Trick mit dem Zinseszins','The compound interest trick'),big:nb(`1 € → ${num(F,2)} €`),
         text:L(`Angelegtes Geld bringt Erträge – und die bringen wieder Erträge. Bei rund ${num(r*100,1)} % im Jahr (nach Inflation) wird aus 1 € bis ${yearAt(b[2])} etwa ${nb(num(F,2)+' €')}. Wie ein Schneeball, der bergab rollt.`,`Invested money earns returns – and those earn returns again. At about ${num(r*100,1)} % a year (after inflation) 1 € grows to about ${nb(num(F,2)+' €')} by ${yearAt(b[2])}. Like a snowball rolling downhill.`),
         joke:L('Einstein soll den Zinseszins das achte Weltwunder genannt haben. Belegt ist das Zitat nicht – der Effekt schon.','Einstein supposedly called compound interest the eighth wonder of the world. The quote is unproven – the effect is not.'),
         viz:`<div class="ps-snow">${pts.map((p,i)=>`<div style="--i:${i}"><i style="width:${sz(p.v)}px;height:${sz(p.v)}px"></i><b>${nb(num(p.v,2)+' €')}</b><small>${p.y}</small></div>`).join('')}</div>`,dur:9000});
+      slides.at(-1).scr=S('ocean',L('Zinseszins','Compound interest'),{title:nb(`1 € → ${num(F,2)} €`),
+        text:L(`Bei rund ${num(r*100,1)} % nach Inflation kann aus 1 € bis ${yearAt(b[2])} etwa ${nb(num(F,2)+' €')} werden. Erträge bringen wieder Erträge.`,`At about ${num(r*100,1)} % after inflation, 1 € can become about ${nb(num(F,2)+' €')} by ${yearAt(b[2])}. Returns earn returns again.`),
+        art:{k:'spheres',balls:pts.map(p=>({size:sz(p.v),v:nb(num(p.v,2)+' €'),y:String(p.y)}))}});
     }}
   if(!off(0)){const v=real(d.mc.p50,b[1]);
-    slides.push({bg:['#116b38','#5ad68a'],emo:'💼',kicker:L('Phase 1 · Ansparen','Phase 1 · Saving'),big:L('bis ','until ')+yearAt(b[1]),
+    slides.push({bg:['#116b38','#5ad68a'],ico:'briefcase',kicker:L('Phase 1 · Ansparen','Phase 1 · Saving'),big:L('bis ','until ')+yearAt(b[1]),
       text:L(`Bis ${yearAt(b[1])} (mit ${ag(b[1])}) wird gearbeitet und gespart wie heute.`+(v!=null?` So wächst das Vermögen auf etwa ${fc(v)}.`:''),`Until ${yearAt(b[1])} (at ${ag(b[1])}) life goes on with work and saving as today.`+(v!=null?` That grows your wealth to about ${fc(v)}.`:'')),
-      joke:L('Der Wecker klingelt noch – aber jeder Monat zahlt in die Zukunft ein. ⏰','The alarm still rings – but every month pays into the future. ⏰'),viz:bar(1)});}
+      joke:L('Der Wecker klingelt noch – aber jeder Monat zahlt in die Zukunft ein.','The alarm still rings – but every month pays into the future.'),viz:bar(1)});
+    const y1=yearAt(b[1]),yEnd=Math.max(yearAt(b[2]),y1);
+    slides.at(-1).scr=S('mint',L('Phase 1','Phase 1'),{title:L('Bis ','Until ')+y1,sub:L('Ansparen','Saving'),prom:true,
+      text:L(`Bis dahin (mit ${ag(b[1])}) wird gearbeitet und gespart wie heute.`,`Until then (at ${ag(b[1])}) work and saving continue as today.`)+(v!=null?L(` So wächst das Vermögen auf etwa ${fc(v)}.`,` That grows your wealth to about ${fc(v)}.`):''),
+      art:{k:'timeline',line:{ticks:_psTicks(y0,y1,yEnd),m:_psShare(y1-y0,yEnd-y0),co:v!=null?L('ca. ','approx. ')+fm(Math.round(v/1000)*1000):null}}});}
   if(!off(1)){const v=real(d.mc.p50,b[2]);
     const work=s.p2Work<1?L(`in Teilzeit (${Math.round(s.p2Work*100)} %)`,`part-time (${Math.round(s.p2Work*100)} %)`):L('weiter in Vollzeit','still full-time');
     const sav=s.p2Saving>0?L(`Gespart wird noch ${Math.round(s.p2Saving*100)} % von heute`,`Saving continues at ${Math.round(s.p2Saving*100)} % of today`):L('Extra gespart wird nicht mehr','No more extra saving');
-    slides.push({bg:['#3d6610','#b9e04e'],emo:'🌤️',kicker:L('Phase 2 · Weiterarbeiten','Phase 2 · Working on'),big:`${yearAt(b[1])}–${yearAt(b[2])}`,
+    slides.push({bg:['#3d6610','#b9e04e'],ico:'suncloud',kicker:L('Phase 2 · Weiterarbeiten','Phase 2 · Working on'),big:`${yearAt(b[1])}–${yearAt(b[2])}`,
       text:L(`Ab ${yearAt(b[1])} wird ${work} gearbeitet. ${sav}, die Altersvorsorge läuft weiter.`+(v!=null?` Mit ${ag(b[2])} sind es etwa ${fc(v)}.`:''),`From ${yearAt(b[1])} work continues ${work}. ${sav}; pension savings continue.`+(v!=null?` At ${ag(b[2])} that's about ${fc(v)}.`:'')),
-      joke:s.p2Work<1?L('Weniger Arbeit, mehr Leben – der Kalender wird es verkraften.','Less work, more life – the calendar will cope.'):L('Noch ein paar Runden im Hamsterrad – aber mit Ziel vor Augen. 🐹','A few more laps in the hamster wheel – with the finish line in sight. 🐹'),viz:bar(2)});}
+      joke:s.p2Work<1?L('Weniger Arbeit, mehr Leben – der Kalender wird es verkraften.','Less work, more life – the calendar will cope.'):L('Noch ein paar Runden im Hamsterrad – aber mit Ziel vor Augen.','A few more laps in the hamster wheel – with the finish line in sight.'),viz:bar(2)});
+    const sh=Math.max(0,Math.min(1,s.p2Work));
+    slides.at(-1).scr=S('lime',L('Phase 2','Phase 2'),{title:`${yearAt(b[1])}–${yearAt(b[2])}`,sub:s.p2Work<1?L('Weniger Arbeit. Mehr Leben.','Less work. More life.'):L('Noch ein Stück Vollzeit.','A bit more full time.'),prom:true,
+      text:L(`Ab ${yearAt(b[1])} wird ${work} gearbeitet. ${sav}.`,`From ${yearAt(b[1])}, work continues ${work}. ${sav}.`)+(v!=null?L(` Mit ${ag(b[2])} sind es etwa ${fc(v)}.`,` At ${ag(b[2])} that's about ${fc(v)}.`):''),
+      art:{k:'blocks',on:Math.round(sh*4),n:4,label:L(`${Math.round(sh*100)} % Arbeitszeit`,`${Math.round(sh*100)} % working time`)}});}
   /* weitere Personen, die über dein Arbeitsende hinaus arbeiten (P5) */
   const workers=w=>w.list.map(p=>({name:p.person||L('Partner','Partner'),year:yearAt(p.end??p.until)}));
-  const stillTxt=ws=>ws.length===1?L(`${escHTML(ws[0].name)} arbeitet bis ${ws[0].year} weiter`,`${escHTML(ws[0].name)} keeps working until ${ws[0].year}`)
-    :L(ws.map(x=>escHTML(x.name)+' bis '+x.year).join(' und ')+' arbeiten weiter',ws.map(x=>escHTML(x.name)+' until '+x.year).join(' and ')+' keep working');
+  /* wt=false: „… arbeitet bis 2040“ ohne „weiter“ (neues Design) */
+  const stillTxt=(ws,wt=true)=>ws.length===1?L(`${escHTML(ws[0].name)} arbeitet bis ${ws[0].year}${wt?' weiter':''}`,`${escHTML(ws[0].name)} ${wt?'keeps working':'works'} until ${ws[0].year}`)
+    :L(ws.map(x=>escHTML(x.name)+' bis '+x.year).join(' und ')+' arbeiten'+(wt?' weiter':''),ws.map(x=>escHTML(x.name)+' until '+x.year).join(' and ')+(wt?' keep working':' work'));
   if(!off(2)){const v=real(d.mc.p50,b[3]),pens=_pensionsAt(plan,b[2]),w=_workAt(plan,b[2]);
     const draw3=Math.max(0,s.monthlyWithdraw-pens-w.sum);
-    slides.push({bg:['#b0361f','#ff9d5c'],emo:'🏖️',kicker:L('Phase 3 · Vorruhestand','Phase 3 · Early retirement'),big:`${yearAt(b[2])}–${yearAt(b[3])}`,
+    slides.push({bg:['#b0361f','#ff9d5c'],ico:'beach',kicker:L('Phase 3 · Vorruhestand','Phase 3 · Early retirement'),big:`${yearAt(b[2])}–${yearAt(b[3])}`,
       text:w.sum>0?L(`Ab ${yearAt(b[2])} ist für einen von euch Schluss mit Arbeit. ${stillTxt(workers(w))}: ${fm(w.sum)} im Monat aus dem Gehalt`+(pens>0?`, ${fm(pens)} aus Renten`:'')+`, ${fm(draw3)} aus dem Ersparten.`+(v!=null?` Mit ${ag(b[3])} sind noch etwa ${fc(v)} da.`:''),`From ${yearAt(b[2])} one of you stops working. ${stillTxt(workers(w))}: ${fm(w.sum)} a month from salary`+(pens>0?`, ${fm(pens)} from pensions`:'')+`, ${fm(draw3)} from savings.`+(v!=null?` At ${ag(b[3])} about ${fc(v)} is left.`:''))
       :L(`Ab ${yearAt(b[2])} ist Schluss mit Arbeit. Ihr lebt von eurem Ersparten: ${fm(s.monthlyWithdraw)} im Monat`+(pens>0?`, davon ${fm(pens)} aus Renten`:'')+'.'+(v!=null?` Mit ${ag(b[3])} sind noch etwa ${fc(v)} da.`:''),`From ${yearAt(b[2])} work stops. You live on your savings: ${fm(s.monthlyWithdraw)} a month`+(pens>0?`, ${fm(pens)} of it from pensions`:'')+'.'+(v!=null?` At ${ag(b[3])} about ${fc(v)} is still there.`:'')),
-      joke:L('Ab jetzt ist fast jeder Tag Samstag. Der Wecker geht als Erster in Rente.','From now on almost every day is Saturday. The alarm clock retires first.'),viz:bar(3)});}
+      joke:L('Ab jetzt ist fast jeder Tag Samstag. Der Wecker geht als Erster in Rente.','From now on almost every day is Saturday. The alarm clock retires first.'),viz:bar(3)});
+    const left=v!=null?L(` Mit ${ag(b[3])} sind noch etwa ${fc(v)} da.`,` At ${ag(b[3])} about ${fc(v)} is left.`):'';
+    const free=w.sum>0?L(`Für einen von euch ist ab ${yearAt(b[2])} Schluss mit Arbeit. ${stillTxt(workers(w))}. Im Monat: ${fm(w.sum)} Gehalt`+(pens>0?`, ${fm(pens)} aus Renten`:'')+`, ${fm(draw3)} aus dem Ersparten.`,`For one of you, work ends from ${yearAt(b[2])}. ${stillTxt(workers(w))}. Per month: ${fm(w.sum)} salary`+(pens>0?`, ${fm(pens)} from pensions`:'')+`, ${fm(draw3)} from savings.`)
+      :L(`Ab ${ag(b[2])} könntet ihr aufhören zu arbeiten. Ihr lebt dann von ${fm(s.monthlyWithdraw)} im Monat`+(pens>0?`, davon ${fm(pens)} aus Renten`:'')+'.',`From ${ag(b[2])} you could stop working. You then live on ${fm(s.monthlyWithdraw)} a month`+(pens>0?`, ${fm(pens)} of it from pensions`:'')+'.');
+    slides.at(-1).scr=S('coral',L(`${yearAt(b[2])} · Der erste freie Montag`,`${yearAt(b[2])} · The first free Monday`),{title:L('Montag.\n9 Uhr.\nKein Meeting.','Monday.\n9 a.m.\nNo meeting.'),
+      text:free+left,art:{k:'calendar',m:_psMonth(s.birthYear,b[2])}});}
   {const pens=_pensionsAt(plan,b[3]),w=_workAt(plan,b[3]),need=s.pensionSpending,draw=Math.max(0,need-pens-w.sum),pPct=need>0?Math.min(100,(pens+w.sum)/need*100):0;
     const wTxt=w.sum>0?L(` Dazu ${fm(w.sum)} Gehalt, ${stillTxt(workers(w)).replace(/ weiter$/,'')}.`,` Plus ${fm(w.sum)} salary, ${stillTxt(workers(w))}.`):'';
-    slides.push({bg:['#1a55b5','#7cc8ff'],emo:'🌴',kicker:L('Phase 4 · Rente','Phase 4 · Retirement'),big:L('ab ','from ')+yearAt(b[3]),
+    slides.push({bg:['#1a55b5','#7cc8ff'],ico:'sunset',kicker:L('Phase 4 · Rente','Phase 4 · Retirement'),big:L('ab ','from ')+yearAt(b[3]),
       text:pens>0?L(`Dann kommen die Renten: ${fm(pens)} im Monat.`+wTxt+(draw>0?` Den Rest von ${fm(draw)} nehmt ihr aus dem Vermögen.`:w.sum>0?' Zusammen deckt das euren Bedarf.':' Sie decken euren Bedarf.'),`Then the pensions start: ${fm(pens)} a month.`+wTxt+(draw>0?` The remaining ${fm(draw)} comes from your savings.`:w.sum>0?' Together that covers what you need.':' They cover what you need.'))
         :w.sum>0?L(`${fm(w.sum)} im Monat kommen aus dem Gehalt.`+wTxt.replace(/^ Dazu [^,]+, /,' ')+(draw>0?` Den Rest von ${fm(draw)} nehmt ihr aus dem Vermögen.`:''),`${fm(w.sum)} a month comes from salary.`+(draw>0?` The remaining ${fm(draw)} comes from your savings.`:''))
         :L(`Ihr lebt weiter von eurem Vermögen: ${fm(need)} im Monat.`,`You keep living on your savings: ${fm(need)} a month.`),
-      joke:pens>0?L('Die Rente kommt jeden Monat – zuverlässiger als jeder Paketbote. 📦','The pension arrives every month – more reliably than any parcel service. 📦'):'',
-      viz:pens+w.sum>0?`<div class="ps-split"><i style="width:${pPct.toFixed(1)}%"></i><b style="width:${(100-pPct).toFixed(1)}%"></b></div><div class="ps-legend"><span><i class="a"></i>${w.sum>0?L('Renten und Gehalt','Pensions and salary'):L('Renten','Pensions')}</span><span><i class="b"></i>${L('aus dem Vermögen','from savings')}</span></div>`:''});}
+      joke:pens>0?L('Die Rente kommt jeden Monat – zuverlässiger als jeder Paketbote.','The pension arrives every month – more reliably than any parcel service.'):'',
+      viz:pens+w.sum>0?`<div class="ps-split"><i style="width:${pPct.toFixed(1)}%"></i><b style="width:${(100-pPct).toFixed(1)}%"></b></div><div class="ps-legend"><span><i class="a"></i>${w.sum>0?L('Renten und Gehalt','Pensions and salary'):L('Renten','Pensions')}</span><span><i class="b"></i>${L('aus dem Vermögen','from savings')}</span></div>`:''});
+    const paid=pens+w.sum,top4=Math.max(paid,draw);
+    const src=pens>0&&w.sum>0?L('aus Renten und Gehalt','from pensions and salary'):pens>0?L('aus Renten','from pensions'):L('aus dem Gehalt','from salary');
+    const detail=w.sum>0?stillTxt(workers(w),false)+'. ':'';
+    slides.at(-1).scr=paid>0
+      ?S('sky',L('Ab ','From ')+yearAt(b[3]),{title:pens>0?L('Die Rente hilft mit.','The pension helps.'):L('Das Gehalt hilft mit.','The salary helps.'),count:{v:Math.round(paid)},
+        sub:L('kommen dann monatlich ','then come in monthly ')+src+'.',text:detail+(draw>0?fm(draw)+L(' nehmt ihr zusätzlich aus dem Vermögen.',' you take from your assets in addition.'):L('Das deckt euren Bedarf.','That covers your need.')),
+        art:{k:'columns',cols:[{label:w.sum>0?(pens>0?L('Renten und Gehalt','Pensions and salary'):L('Gehalt','Salary')):L('Renten','Pensions'),sh:_psShare(paid,top4),v:fm(paid)},
+          {label:L('aus dem Vermögen','from savings'),sh:_psShare(draw,top4),v:fm(draw)}]}})
+      :S('sky',L('Ab ','From ')+yearAt(b[3]),{title:L('Ihr lebt vom Vermögen.','You live on your assets.'),count:{v:Math.round(need)},sub:L('nehmt ihr dann monatlich aus dem Vermögen.','you then take from your assets every month.')});}
   {const dots=Array.from({length:100},(_,i)=>`<i class="${i<d.pct?'y':'n'}" style="--i:${i}"></i>`).join('');
-    slides.push({bg:ok?['#1c1a66','#8150ff']:['#4d1431','#e8467f'],emo:'🎲',kicker:L('Und wenn die Börse schwächelt?','And if markets stumble?'),big:`<span data-ps-count="${d.pct}" data-ps-unit="%"></span>`,
+    slides.push({bg:ok?['#1c1a66','#8150ff']:['#4d1431','#e8467f'],ico:'dice',kicker:L('Und wenn die Börse schwächelt?','And if markets stumble?'),big:`<span data-ps-count="${d.pct}" data-ps-unit="%"></span>`,
       text:L(`Niemand kennt die Zukunft. Darum haben wir ${MC_RUNS} Zukünfte durchgespielt, mit guten und schlechten Börsenjahren. In ${d.pct} von 100 reicht das Geld bis ${plan.horizonAge}.`,`Nobody knows the future. So we played through ${MC_RUNS} futures, with good and bad market years. In ${d.pct} out of 100 the money lasts until ${plan.horizonAge}.`),
-      joke:ok?L(`${MC_RUNS} Paralleluniversen – und in den meisten geht es euch gut. 🪐`,`${MC_RUNS} parallel universes – and in most of them you're doing fine. 🪐`):L(`${MC_RUNS} Paralleluniversen – in zu vielen wird es eng. Gut, dass man das heute schon weiß.`,`${MC_RUNS} parallel universes – too many get tight. Good to know that today.`),
-      viz:`<div class="ps-dots">${dots}</div><div class="ps-legend"><span><i class="y"></i>${L('Geld reicht','Money lasts')}</span><span><i class="n"></i>${L('wird knapp','gets tight')}</span></div>`,dur:8000});}
-  const moments=d.events.map(e=>`<li><span class="ps-emo-s" aria-hidden="true">${_psEventEmo(e)}</span><b>${e.year}</b><span>${escHTML(e.name||L('Ereignis','Event'))}</span><em>${e.from===''?'+':'−'}${fc(e.amount)}</em></li>`);
-  if(d.payoff)moments.push(`<li><span class="ps-emo-s" aria-hidden="true">🎉</span><b>${d.payoff.slice(0,4)}</b><span>${L('Schuldenfrei','Debt-free')}</span><em>✓</em></li>`);
-  if(moments.length)slides.push({bg:['#8a1760','#ff70b6'],emo:'✨',kicker:L('Große Momente','Big moments'),big:L('Schon eingeplant','Already planned'),
+      joke:ok?L(`${MC_RUNS} Paralleluniversen – und in den meisten geht es euch gut.`,`${MC_RUNS} parallel universes – and in most of them you're doing fine.`):L(`${MC_RUNS} Paralleluniversen – in zu vielen wird es eng. Gut, dass man das heute schon weiß.`,`${MC_RUNS} parallel universes – too many get tight. Good to know that today.`),
+      viz:`<div class="ps-dots">${dots}</div><div class="ps-legend"><span><i class="y"></i>${L('Geld reicht','Money lasts')}</span><span><i class="n"></i>${L('wird knapp','gets tight')}</span></div>`,dur:8000});
+    slides.at(-1).scr=S(ok?'aurora':'alarm',L('Wie sicher ist euer Plan?','How safe is your plan?'),{count:{v:d.pct,u:'%'},
+      text:L(`In ${d.pct} von 100 simulierten Verläufen reicht das Geld bis ${plan.horizonAge}.`,`In ${d.pct} of 100 simulated paths the money lasts until ${plan.horizonAge}.`),
+      art:{k:'dots',yes:d.pct,cap:L(`${MC_RUNS} mögliche Börsenverläufe`,`${MC_RUNS} possible market paths`)}});}
+  const moments=d.events.map(e=>`<li><span class="ps-ei" aria-hidden="true">${_psIco(_psEventIcon(e))}</span><b>${e.year}</b><span>${escHTML(e.name||L('Ereignis','Event'))}</span><em>${e.from===''?'+':'−'}${fc(e.amount)}</em></li>`);
+  if(d.payoff)moments.push(`<li><span class="ps-ei" aria-hidden="true">${_psIco('check')}</span><b>${d.payoff.slice(0,4)}</b><span>${L('Schuldenfrei','Debt-free')}</span><em>${L('geschafft','done')}</em></li>`);
+  if(moments.length)slides.push({bg:['#8a1760','#ff70b6'],ico:'calendar',kicker:L('Große Momente','Big moments'),big:L('Schon eingeplant','Already planned'),
     text:L('Diese Dinge sind im Plan schon drin:','These things are already part of the plan:'),
     joke:L('Geplante Ausgaben tun nur halb so weh. Ungeplante doppelt.','Planned expenses hurt half as much. Unplanned ones twice.'),viz:`<ul class="ps-list">${moments.join('')}</ul>`});
+  if(moments.length){const items=d.events.map(e=>({ico:_psEventIcon(e),year:String(e.year),name:e.name||L('Ereignis','Event'),amt:(e.from===''?'+':'−')+fc(e.amount)}));
+    if(d.payoff)items.push({ico:'check',year:d.payoff.slice(0,4),name:L('Schuldenfrei','Debt-free'),amt:L('geschafft','done')});
+    slides.at(-1).scr=S('magenta',L('Große Momente','Big moments'),{title:L('Schon eingeplant.','Already planned.'),text:L('Diese Dinge sind im Plan schon drin:','These things are already part of the plan:'),art:{k:'moments',items}});}
   /* Einschätzung: Stufe, Tacho mit Ziel-Marke, bis zu drei Punkte */
   {const tgt=Math.round(s.safety),tier=_psVerdict(d.pct,tgt),R=s.withdrawFrom,tips=[];
-    const V=[[['#0b683a','#3fd889'],'😎',L('Sehr entspannt','Very relaxed'),L(`Der Plan hat ordentlich Luft: In ${d.pct} von 100 Zukünften reicht das Geld, euer Ziel sind ${tgt}.`,`The plan has plenty of room: the money lasts in ${d.pct} out of 100 futures, your target is ${tgt}.`)],
-      [['#0a5877','#36c6cf'],'👍',L('Auf Kurs','On track'),L(`Der Plan schafft euer Sicherheitsziel von ${tgt} %. Einmal im Jahr draufschauen reicht.`,`The plan meets your safety target of ${tgt} %. Checking once a year is enough.`)],
-      [['#924c00','#ffb23e'],'🤏',L('Knapp dran','Almost there'),L(`${d.pct} von 100 statt ${tgt}: Schon kleine Stellschrauben bringen den Plan ins Ziel.`,`${d.pct} out of 100 instead of ${tgt}: small tweaks get the plan there.`)],
-      [['#8e2727','#ff7a59'],'🛠️',L('Da geht noch was','Room to improve'),L('So reicht das Geld noch nicht sicher genug. Gut, dass ihr es jetzt wisst – genau dafür ist der Plan da.','As planned, the money is not safe enough yet. Good that you know now – that is exactly what the plan is for.')]][tier];
+    const V=[[['#0b683a','#3fd889'],L('Sehr entspannt','Very relaxed'),L(`Der Plan hat ordentlich Luft: In ${d.pct} von 100 Zukünften reicht das Geld, euer Ziel sind ${tgt}.`,`The plan has plenty of room: the money lasts in ${d.pct} out of 100 futures, your target is ${tgt}.`)],
+      [['#0a5877','#36c6cf'],L('Auf Kurs','On track'),L(`Der Plan schafft euer Sicherheitsziel von ${tgt} %. Einmal im Jahr draufschauen reicht.`,`The plan meets your safety target of ${tgt} %. Checking once a year is enough.`)],
+      [['#924c00','#ffb23e'],L('Knapp dran','Almost there'),L(`${d.pct} von 100 statt ${tgt}: Schon kleine Stellschrauben bringen den Plan ins Ziel.`,`${d.pct} out of 100 instead of ${tgt}: small tweaks get the plan there.`)],
+      [['#8e2727','#ff7a59'],L('Da geht noch was','Room to improve'),L('So reicht das Geld noch nicht sicher genug. Gut, dass ihr es jetzt wisst – genau dafür ist der Plan da.','As planned, the money is not safe enough yet. Good that you know now – that is exactly what the plan is for.')]][tier];
     if(d.retireAge!=null){
       if(d.retireAge<=Math.round(R))tips.push({ok:true,t:d.retireAge<Math.round(R)?L(`Aufhören mit ${ag(R)} passt – sicher ginge es sogar ab ${d.retireAge}.`,`Stopping at ${ag(R)} works – it would even be safe from ${d.retireAge}.`):L(`Aufhören mit ${ag(R)} passt.`,`Stopping at ${ag(R)} works.`)});
       else tips.push({ok:false,t:L(`Sicher klappt das Aufhören ab ${d.retireAge}. Früher geht mit mehr Sparen oder weniger Ausgaben.`,`Stopping is safe from ${d.retireAge}. Earlier works with more saving or less spending.`)});
@@ -13057,17 +13302,22 @@ function _psSlides(){
       tips.push(mo>=3?{ok:true,t:L(`Notgroschen: ${m} Monatsausgaben auf dem Konto. Waschmaschine kaputt? Kein Drama.`,`Emergency fund: ${m} months of spending in the account. Washing machine broken? No drama.`)}
         :{ok:false,t:L(`Notgroschen: ${m} Monatsausgaben auf dem Konto – 3 bis 6 wären entspannter.`,`Emergency fund: ${m} months of spending in the account – 3 to 6 would be more relaxed.`)});}
     if(d.payoff)tips.push({ok:true,t:L(`Schuldenfrei ab ${d.payoff.slice(0,4)}.`,`Debt-free from ${d.payoff.slice(0,4)}.`)});
-    slides.push({bg:V[0],kicker:L('Unsere Einschätzung','Our take'),big:`${V[2]} <span class="ps-inl" aria-hidden="true">${V[1]}</span>`,text:V[3],
-      viz:`<div class="ps-verdict">${_psGauge(d.pct,tgt)}<p class="ps-gl">${L('Ziel','Target')} ${tgt} %</p><ul class="ps-tips">${tips.slice(0,3).map(x=>`<li class="${x.ok?'ok':'todo'}"><i aria-hidden="true">${x.ok?'✓':'→'}</i><span>${x.t}</span></li>`).join('')}</ul>`
-        +`<p class="ps-fine">${L('Keine Anlageberatung – nur eine Rechnung mit euren Zahlen.','Not investment advice – just a calculation with your numbers.')}</p></div>`,dur:12000});}
+    slides.push({bg:V[0],kicker:L('Unsere Einschätzung','Our take'),big:V[1],text:V[2],
+      viz:`<div class="ps-verdict">${_psGauge(d.pct,tgt)}<p class="ps-gl">${L('Ziel','Target')} ${tgt} %</p><ul class="ps-tips">${tips.slice(0,3).map(x=>`<li class="${x.ok?'ok':'todo'}"><i aria-hidden="true"><svg viewBox="0 0 24 24">${x.ok?'<path d="m6 12.5 4 4 8-9"/>':'<path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/>'}</svg></i><span>${x.t}</span></li>`).join('')}</ul>`
+        +`<p class="ps-fine">${L('Keine Anlageberatung – nur eine Rechnung mit euren Zahlen.','Not investment advice – just a calculation with your numbers.')}</p></div>`,dur:12000});
+    slides.at(-1).scr=S(['forest','lagoon','amber','rose'][tier],L('Unsere Einschätzung','Our take'),{title:V[1]+'.',text:V[2],
+      art:{k:'verdict',p:d.pct,t:tgt,label:L('Ziel','Target')+' '+tgt+' %',tips:tips.slice(0,3),fine:L('Keine Anlageberatung – nur eine Rechnung mit euren Zahlen.','Not investment advice – just a calculation with your numbers.')}});}
   {const early=b[3]>b[2]+0.01;
-    slides.push({bg:['#2b1866','#d8408f'],emo:'☕',kicker:L('Kurz gesagt','In short'),
+    slides.push({bg:['#2b1866','#d8408f'],ico:'cup',kicker:L('Kurz gesagt','In short'),
       big:ok?L(`Mit ${ag(b[2])} aufhören – und es reicht bis ${plan.horizonAge}.`,`Stop working at ${ag(b[2])} – and it lasts until ${plan.horizonAge}.`)
         :L('Der Plan braucht noch etwas Feinschliff.','The plan still needs some fine-tuning.'),
       text:ok?L((early?'Erst Vorruhestand, dann Rente. ':'')+'Wenn ihr Fragen habt: einfach zusammen anschauen.',(early?'First early retirement, then the pension. ':'')+'Questions? Just look at it together.')
         :L('Sicher möglich wäre es '+(d.retireAge?'ab '+d.retireAge:'später')+'. Schaut euch gemeinsam an, welche Stellschraube passt: etwas länger arbeiten, mehr sparen oder weniger ausgeben.','It would be safe '+(d.retireAge?'from '+d.retireAge:'later')+'. Look together at which lever fits: work a little longer, save more or spend less.'),
       joke:ok?L('Zeit für einen Kaffee – den habt ihr euch verdient.','Time for a coffee – you have earned it.'):L('Erst Kaffee, dann gemeinsam an den Stellschrauben drehen.','Coffee first, then tweak the plan together.'),
-      viz:`<button type="button" class="ps-again" data-ps-again>${L('Nochmal ansehen','Watch again')}</button>`});}
+      viz:`<button type="button" class="ps-again" data-ps-again>${L('Nochmal ansehen','Watch again')}</button>`});
+    slides.at(-1).scr=S('plum',L('Kurz gesagt','In short'),{title:ok?L(`Mit ${ag(b[2])} aufhören\u00a0– und es reicht.`,`Stop at ${ag(b[2])}\u00a0– and it is enough.`):L('Der Plan braucht noch Feinschliff.','The plan still needs fine-tuning.'),
+      text:ok?L((early?'Erst Vorruhestand, dann Rente. ':'')+'Den Plan könnt ihr euch gemeinsam anschauen.',(early?'First early retirement, then the pension. ':'')+'You can look at the plan together.'):slides.at(-1).text,
+      art:{k:'outro',primary:L('Plan gemeinsam ansehen','Look at the plan together'),again:L('Nochmal ansehen','Watch again')}});}
   return slides;
 }
 function openPartnerStory(){
@@ -13076,9 +13326,8 @@ function openPartnerStory(){
   const el=document.createElement('div');
   el.className='ps';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',L('Partner-Story','Partner story'));
   el.innerHTML=`<div class="ps-frame"><div class="ps-prog">${slides.map(()=>'<i><b></b></i>').join('')}</div>
-    <div class="ps-top"><span class="ps-brand"><img src="icon-192.png?v=2" alt="">${L('Euer Plan','Your plan')}</span><button type="button" class="ps-close" aria-label="${L('Schließen','Close')}">×</button></div>
-    <div class="ps-slides">${slides.map((x,i)=>`<section class="ps-s" style="--c1:${x.bg[0]};--c2:${x.bg[1]}" aria-hidden="true">${x.emo?`<span class="ps-emo" aria-hidden="true">${x.emo}</span>`:''}<p class="ps-k">${x.kicker}</p><h2 class="ps-big">${x.big}</h2><p class="ps-t">${x.text}</p>${x.joke?`<p class="ps-joke">${x.joke}</p>`:''}${x.viz?`<div class="ps-viz">${x.viz}</div>`:''}</section>`).join('')}</div>
-    <p class="ps-hint">${L('Tippen: weiter · links: zurück · halten: Pause','Tap: next · left: back · hold: pause')}</p></div>`;
+    <div class="ps-top"><span class="ps-brand"><img src="icon-192.png?v=2" alt="">${L('Euer Plan','Your plan')}</span><button type="button" class="ps-close" aria-label="${L('Schließen','Close')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <div class="ps-slides">${slides.map((x,i)=>_psScreenHTML(x.scr,i===0)).join('')}</div></div>`;
   document.body.appendChild(el);lockBodyScroll();
   _ps={el,i:-1,n:slides.length,dur:slides.map(x=>x.dur||PS_DUR),paused:false,down:null,hold:null};
   const frame=el.querySelector('.ps-frame');
@@ -13094,7 +13343,7 @@ function openPartnerStory(){
     _psGo(_ps.i+(e.clientX-r.left<r.width/3?-1:1));
   });
   frame.addEventListener('pointercancel',()=>{if(!_ps)return;clearTimeout(_ps.hold);_ps.down=null;_psPause(false);});
-  el.addEventListener('click',e=>{if(e.target.closest('[data-ps-again]')){e.stopPropagation();_psGo(0);}});
+  el.addEventListener('click',e=>{if(e.target.closest('[data-ps-again]')){e.stopPropagation();_psGo(0);}else if(e.target.closest('[data-ps-close]')){e.stopPropagation();closePartnerStory();}});
   el.querySelectorAll('.ps-prog b').forEach(b=>b.addEventListener('animationend',()=>{if(_ps&&b===_ps.el.querySelectorAll('.ps-prog b')[_ps.i])_psGo(_ps.i+1);}));
   document.addEventListener('keydown',_psKey);
   requestAnimationFrame(()=>{el.classList.add('show');_psGo(0);});
@@ -13113,6 +13362,7 @@ function _psGo(i){
   _ps.i=i;_psPause(false);
   const secs=_ps.el.querySelectorAll('.ps-s'),bars=_ps.el.querySelectorAll('.ps-prog i');
   secs.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k===i?'false':'true');});
+  _ps.el.querySelector('.ps-frame').style.setProperty('--pink',secs[i].dataset.ink||'#fbf8f4');
   bars.forEach((b,k)=>{b.className=k<i?'done':k===i?'run':'';});
   /* Story-Dauer neu starten */
   const cur=bars[i].querySelector('b');cur.style.animation='none';void cur.offsetWidth;cur.style.animation='';
@@ -13120,12 +13370,15 @@ function _psGo(i){
   /* Zahlen zählen hoch */
   secs[i].querySelectorAll('[data-ps-count]').forEach(el=>{
     const to=+el.dataset.psCount,unit=el.dataset.psUnit,t0=performance.now(),dur=1100;
-    const show=v=>{el.textContent=unit?Math.round(v)+' '+unit:fmt(Math.round(v));};
+    const show=v=>{if(unit==='%')el.innerHTML=Math.round(v)+'<span class="u">%</span>';else el.textContent=unit?Math.round(v)+' '+unit:fmt(Math.round(v));};
+    /* Endwert zuerst: danach passt _psFit die Größe an */
+    show(to);
     const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(reduce){show(to);return;}
+    if(reduce)return;
     const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);show(to*e);if(k<1&&_ps)requestAnimationFrame(step);};
-    show(0);requestAnimationFrame(step);
+    requestAnimationFrame(step);
   });
+  _psFit(secs[i]);
   haptic('light');
 }
 function closePartnerStory(){

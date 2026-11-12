@@ -2,7 +2,7 @@
 *.csv
 !demo_export.csv
 vermoegen_*.json
-master_export_*.json
+master_export*.json
 *.mov
 *.mp4
 

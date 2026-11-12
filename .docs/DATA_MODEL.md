@@ -2,7 +2,7 @@
 
 Die App speichert ihren vollständigen Datenbestand als **ein JSON-Dokument** im
 Browser (`vermoegen-data-v1`). Eine Sicherung exportiert dieses Dokument als eine
-einzige Datei `master_export_YYYY-MM-DD.json` (bis Oktober 2026 `vermoegen_YYYY-MM-DD.json`). Für den Gerätewechsel werden keine
+einzige Datei `master_export.json` (bis November 2026 `master_export_YYYY-MM-DD.json`, bis Oktober 2026 `vermoegen_YYYY-MM-DD.json`). Für den Gerätewechsel werden keine
 weiteren Dateien benötigt. Die Datei ist UTF-8 und wird lesbar eingerückt.
 
 ## Struktur, Version 20
@@ -887,7 +887,7 @@ Kindergeld und Kinderzulage leitet die App aus den Kindern ab.
 Am Ende der Prognose-Seite (`#psOpen`) erklärt eine Folge von Story-Seiten den ganzen Plan
 ohne Fachbegriffe: heutiges Vermögen, monatliches Sparen, der Zinseszins, die vier Lebensphasen, die
 Marktsimulation, große Ereignisse, eine Einschätzung (Stufe, Tacho, bis zu drei Punkte; keine Anlageberatung) und
-ein Fazit; seit 16.10.2026 bunt mit Bildern und Witzen. Alle Werte kommen aus `buildPlan()` und der
+ein Fazit; seit 16.10.2026 bunt mit eigenen Symbolen und Witzen. Alle Werte kommen aus `buildPlan()` und der
 Monte-Carlo-Simulation, in heutiger Kaufkraft. Bedienung: Tippen rechts/links, Halten pausiert,
 nach unten wischen, Esc oder × schließt. Es werden keine Daten gespeichert.
 

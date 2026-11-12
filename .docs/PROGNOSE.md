@@ -613,17 +613,27 @@ Alter, Budget im Jahresmittel (Einnahmen, Ausgaben, Ersparnis; Sparquote wie auf
 den Notgroschen, Rendite der entnehmbaren Anlagen nach Inflation (gewichtet mit Wert und Sparrate eines Jahres),
 Ereignisse ab heute, spätestes Tilgungsende.
 `_psSlides()` baut bis zu zwölf Folien; Phasen mit Dauer 0 entfallen. Seit 16.10.2026 für Menschen ohne
-Finanzinteresse: kräftige Farbverläufe mit zwei weichen Lichtflecken, je Story ein Bild (Emoji, schwebt), eine
+Finanzinteresse: kräftige Farbverläufe mit zwei weichen Lichtflecken, je Story ein eigenes Strich-Symbol in einer Glas-Kachel
+(`PS_ICONS`, Stil wie `V2_ICONS`; seit dem Nachmittag des 16.10.2026 statt Emojis, die nicht gefielen), eine
 kurze Erklärung und meist ein Witz (`joke`, Sprechblase); Balken, Schneebälle und Tacho wachsen beim Einblenden.
 Folgen: Start, Heute (Eis-Vergleich), Jeden Monat, **Der Trick mit dem Zinseszins** (aus 1 € bis zum Jahr des
 Arbeitsendes, vier Schneebälle; entfällt unter drei Jahren oder unter 0,5 % Rendite), Phase 1–4, Börse (100 Punkte),
-Große Momente (Bild nach dem Namen des Ereignisses, `_psEventEmo`), **Unsere Einschätzung** und Kurz gesagt.
+Große Momente (Symbol nach dem Namen des Ereignisses, `_psEventIcon`; Balken bei „Heute“ mit den Symbolen der Vermögensliste, `_v2Icon`), **Unsere Einschätzung** und Kurz gesagt.
 Einschätzung (`_psVerdict`): „Sehr entspannt“ ab Ziel + 8 (höchstens 98), „Auf Kurs“ ab Ziel, „Knapp dran“ bis
 15 Punkte darunter, sonst „Da geht noch was“; Tacho mit Ziel-Marke (`_psGauge`) und bis zu drei Punkte (Aufhören
 gegen „Sicher möglich ab“, Sparquote ab 15 % stark, Notgroschen ab 3 Monatsausgaben, Schuldenfrei), darunter
 „Keine Anlageberatung – nur eine Rechnung mit euren Zahlen.“ Zinseszins 9 s, Einschätzung 12 s, sonst 7 s je Story. Arbeitet eine weitere Person
 über dein Arbeitsende hinaus, nennen Vorruhestand und Rente ihr Gehalt getrennt von den Renten
 („Ab 2045 ist für einen von euch Schluss mit Arbeit. Anna arbeitet bis 2054 weiter: …“, P5).
+**Seit 05.11.2026 im Design der iOS-App** (`PartnerStoryPresentation.Screen`, Entwurf „Partner-Story, 10 Screens“):
+Jede Folie trägt zusätzlich `scr` = {mood, kicker, title, count, sub, prom, text, note, art}; angezeigt wird nur `scr`
+(`_psScreenHTML`, Grafiken `_psArt`), die Felder `big`, `text`, `joke`, `viz` bleiben die bisherige Fassung (wie in der App).
+16 Farbwelten (`PS_MOODS`: Verlauf mit drei schwebenden Lichtkugeln, dunkle Schrift auf Gelb und Limette), große fette
+Überschrift, hochzählende Zahl, Witz-Zeilen entfallen. Grafiken: Balken (Heute), Ring mit Glasscheibe (Sparquote), vier
+Kugeln (Zinseszins), Zeitstrahl mit Marke und Wert (Phase 1, `_psTicks`), Arbeitszeit-Blöcke (Phase 2), Kalenderblatt mit
+dem ersten freien Montag (Phase 3, `_psMonth`), zwei Säulen (Rente), 100 Punkte (Börse), Liste (Große Momente), Tacho mit
+Punkten (Einschätzung) und „Plan gemeinsam ansehen“ / „Nochmal ansehen“ (Kurz gesagt). Kompakt unter 720px Höhe
+(`@container`), Überschriften ohne Leerzeichen und Zahlen verkleinern sich statt umzubrechen (`_psFit`).
 Es werden keine Daten gespeichert. Details in DATA_MODEL.md, Abschnitt „Partner-Story“.
 
 ---

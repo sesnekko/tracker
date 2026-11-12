@@ -1,6 +1,6 @@
 {
   "format": "vermoegen-backup",
-  "schemaVersion": 15,
+  "schemaVersion": 19,
   "currency": "EUR",
   "groups": [
     {
@@ -8,7 +8,7 @@
       "name": "Cash",
       "defaultProfile": "cash",
       "assumptions": {
-        "returnPercent": 1.5,
+        "returnPercent": 0,
         "volatilityPercent": 0,
         "monthlySaving": 0,
         "volatilityTrendPercent": 0,
@@ -102,7 +102,8 @@
       "assumptions": {
         "returnPercent": 6,
         "volatilityPercent": 55,
-        "monthlySaving": 25
+        "monthlySaving": 25,
+        "returnTrendPercent": 0
       }
     },
     {
@@ -181,11 +182,11 @@
         "name": "iShares Core MSCI World UCITS ETF USD (Acc)"
       },
       "lastQuote": {
-        "priceEUR": 131.74,
-        "price": 131.74,
+        "priceEUR": 130.785,
+        "price": 130.785,
         "currency": "EUR",
-        "asOf": "2026-10-13T15:36:06.000Z",
-        "fetchedAt": "2026-10-13T19:49:29.076Z"
+        "asOf": "2026-10-15T15:35:57.000Z",
+        "fetchedAt": "2026-10-15T20:30:32.603Z"
       }
     },
     {
@@ -210,11 +211,11 @@
         "name": "iShares Core S&P 500 UCITS ETF USD (Acc)"
       },
       "lastQuote": {
-        "priceEUR": 751.08,
-        "price": 751.08,
+        "priceEUR": 744.48,
+        "price": 744.48,
         "currency": "EUR",
-        "asOf": "2026-10-13T15:35:56.000Z",
-        "fetchedAt": "2026-10-13T19:49:29.076Z"
+        "asOf": "2026-10-15T15:36:03.000Z",
+        "fetchedAt": "2026-10-15T20:30:32.604Z"
       }
     },
     {
@@ -239,11 +240,11 @@
         "name": "Bitcoin"
       },
       "lastQuote": {
-        "priceEUR": 74217.9,
-        "price": 74217.9,
+        "priceEUR": 73391.5,
+        "price": 73391.5,
         "currency": "EUR",
-        "asOf": "2026-10-13T19:49:39.101Z",
-        "fetchedAt": "2026-10-13T19:49:39.101Z"
+        "asOf": "2026-10-15T20:31:28.262Z",
+        "fetchedAt": "2026-10-15T20:31:28.262Z"
       }
     },
     {
@@ -307,11 +308,11 @@
         "name": "Apple Inc."
       },
       "lastQuote": {
-        "priceEUR": 308.3,
-        "price": 308.3,
+        "priceEUR": 306.3,
+        "price": 306.3,
         "currency": "EUR",
-        "asOf": "2026-10-13T15:35:49.000Z",
-        "fetchedAt": "2026-10-13T19:49:29.076Z"
+        "asOf": "2026-10-15T15:35:46.000Z",
+        "fetchedAt": "2026-10-15T20:30:32.605Z"
       }
     },
     {
@@ -336,11 +337,11 @@
         "name": "Amazon.com, Inc."
       },
       "lastQuote": {
-        "priceEUR": 233.15,
-        "price": 233.15,
+        "priceEUR": 226.05,
+        "price": 226.05,
         "currency": "EUR",
-        "asOf": "2026-10-13T15:35:58.000Z",
-        "fetchedAt": "2026-10-13T19:49:29.077Z"
+        "asOf": "2026-10-15T15:35:41.000Z",
+        "fetchedAt": "2026-10-15T20:30:32.605Z"
       }
     },
     {
@@ -365,11 +366,11 @@
         "name": "Nestlé S.A."
       },
       "lastQuote": {
-        "priceEUR": 82.71,
-        "price": 82.71,
+        "priceEUR": 86.86,
+        "price": 86.86,
         "currency": "EUR",
-        "asOf": "2026-10-13T15:35:43.000Z",
-        "fetchedAt": "2026-10-13T19:49:29.077Z"
+        "asOf": "2026-10-15T15:35:34.000Z",
+        "fetchedAt": "2026-10-15T20:30:32.606Z"
       }
     },
     {
@@ -394,11 +395,11 @@
         "name": "ETH / EUR"
       },
       "lastQuote": {
-        "priceEUR": 2234.18,
-        "price": 2234.18,
+        "priceEUR": 2192.45,
+        "price": 2192.45,
         "currency": "EUR",
-        "asOf": "2026-10-13T19:49:39.102Z",
-        "fetchedAt": "2026-10-13T19:49:39.102Z"
+        "asOf": "2026-10-15T20:31:28.263Z",
+        "fetchedAt": "2026-10-15T20:31:28.263Z"
       }
     },
     {
@@ -1697,7 +1698,7 @@
         },
         {
           "positionId": "msci-world-a0rpwh",
-          "value": 73420.07,
+          "value": 73420.08,
           "quantity": 695.76
         },
         {
@@ -2037,7 +2038,7 @@
         },
         {
           "positionId": "msci-world-a0rpwh",
-          "value": 73568.86,
+          "value": 73568.85,
           "quantity": 734.55
         },
         {
@@ -2717,7 +2718,7 @@
         },
         {
           "positionId": "msci-world-a0rpwh",
-          "value": 92204.04,
+          "value": 92204.05,
           "quantity": 812.12
         },
         {
@@ -2887,7 +2888,7 @@
         },
         {
           "positionId": "msci-world-a0rpwh",
-          "value": 97316.94,
+          "value": 97316.95,
           "quantity": 831.52
         },
         {
@@ -3369,6 +3370,87 @@
         {
           "positionId": "custom-1791920340184",
           "value": 59240.08
+        },
+        {
+          "positionId": "rente-privat",
+          "value": 3800
+        },
+        {
+          "positionId": "bausparvertrag",
+          "value": 2460
+        }
+      ]
+    },
+    {
+      "month": "2026-11",
+      "positions": [
+        {
+          "positionId": "tagesgeld",
+          "value": 32915.73
+        },
+        {
+          "positionId": "girokonto",
+          "value": 2310
+        },
+        {
+          "positionId": "bargeld",
+          "value": 500
+        },
+        {
+          "positionId": "msci-world-a0rpwh",
+          "value": 115090.8,
+          "quantity": 880
+        },
+        {
+          "positionId": "s-p-500-a0yedg",
+          "value": 68492.16,
+          "quantity": 92
+        },
+        {
+          "positionId": "bitcoin",
+          "value": 40365.33,
+          "quantity": 0.55
+        },
+        {
+          "positionId": "gold",
+          "value": 18500,
+          "quantity": 5
+        },
+        {
+          "positionId": "wohnung-marktwert",
+          "value": 315000
+        },
+        {
+          "positionId": "kredit-wohnung",
+          "value": 213310.98
+        },
+        {
+          "positionId": "aktie-apple",
+          "value": 19909.5,
+          "quantity": 65
+        },
+        {
+          "positionId": "aktie-amazon",
+          "value": 15823.5,
+          "quantity": 70
+        },
+        {
+          "positionId": "aktie-nestle",
+          "value": 9554.6,
+          "quantity": 110
+        },
+        {
+          "positionId": "ethereum",
+          "value": 5261.88,
+          "quantity": 2.4
+        },
+        {
+          "positionId": "kredit-auto",
+          "value": 11666.17
+        },
+        {
+          "positionId": "custom-1791920340184",
+          "value": 59162.86
         },
         {
           "positionId": "rente-privat",
@@ -4083,7 +4165,7 @@
   "retirement": {
     "primary": {
       "id": "person-main",
-      "name": "Max (Demo)",
+      "name": "Max",
       "statutoryPension": {
         "points": 17.4,
         "annualSalary": 58000,
@@ -4105,14 +4187,16 @@
           "deductionPercent": 20
         },
         "birthYear": 1987,
-        "workUntilAge": 67
+        "workUntilAge": 55,
+        "phase2WorkPercent": 75,
+        "phase3WorkPercent": 0
       }
     ],
     "incomes": [
       {
         "id": "income-1",
         "name": "Betriebsrente",
-        "monthlyAmount": 180,
+        "monthlyAmount": 126,
         "fromAge": 67
       }
     ],
@@ -4141,8 +4225,8 @@
   },
   "forecast": {
     "settings": {
-      "lifeExpectancyAge": 85,
-      "planningHorizonAge": 95,
+      "lifeExpectancyAge": 90,
+      "planningHorizonAge": 100,
       "inflationPercent": 2,
       "saveUntilAge": 50,
       "savingsGrowthPercent": 1,
@@ -4150,8 +4234,8 @@
       "monthlySpending": 3200,
       "safetyPercent": 85,
       "pensionSpending": 3000,
-      "phase2SavingPercent": 20,
-      "phase2WorkPercent": 50
+      "phase2SavingPercent": 25,
+      "phase2WorkPercent": 75
     },
     "events": [
       {
@@ -4177,7 +4261,10 @@
       "budget": true,
       "forecast": true
     },
-    "expandedSections": {},
+    "expandedSections": {
+      "flow": true
+    },
     "onboardingCompleted": true
-  }
+  },
+  "exportedAt": "2026-10-15T20:31:38.964Z"
 }

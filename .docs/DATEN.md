@@ -204,7 +204,7 @@ Ereignisse, Konten und Budgetposten behalten beim Umbenennen ihre ID.
 ### 5.2 Sicherung (`tpl-data`)
 
 - **Exportieren** (`exportBackup`):
-  - Datei `master_export_YYYY-MM-DD.json` = Dokument + `exportedAt`.
+  - Datei `master_export.json` (fester Name, ersetzt die vorige Sicherung) = Dokument + `exportedAt`.
   - Auf Touch-Geräten über das Teilen-Menü, nur die Datei (sonst legt iOS eine zusätzliche
     Textdatei ab); sonst als Download.
   - Merkt sich den Zeitpunkt (`_backupDone`).

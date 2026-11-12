@@ -1,5 +1,6 @@
-/* 16.10.2026: Partner-Story bunter und einfacher für Menschen ohne Finanzinteresse. Je Story ein Bild (Emoji), eine
-   kurze Erklärung, ab und zu ein Witz; neu „Der Trick mit dem Zinseszins“ (Rendite der entnehmbaren Anlagen nach
+/* 05.11.2026: neues Design wie in der iOS-App (Farbwelten, große Überschrift, Grafik je Story, ohne Witz-Zeilen). */
+/* 16.10.2026: Partner-Story bunter und einfacher für Menschen ohne Finanzinteresse. Je Story ein Symbol (eigene
+   Strich-Symbole wie in der App, keine Emojis), eine kurze Erklärung, ab und zu ein Witz; neu „Der Trick mit dem Zinseszins“ (Rendite der entnehmbaren Anlagen nach
    Inflation bis zum Arbeitsende) und „Unsere Einschätzung“ (Stufe aus Erfolgschance und Sicherheitsziel, Tacho, bis zu
    drei Punkte, Hinweis „Keine Anlageberatung“). Sparquote und Notgroschen rechnen wie Budget- und Vermögens-Seite. */
 const test = require('node:test');
@@ -21,17 +22,20 @@ const strip = t => String(t).replace(/<[^>]+>/g, '').replace(/ /g, ' ');
 
 test('Folgen: Zinseszins und Einschätzung neu, Bilder und Witze, längere Dauer für die vollen Stories', () => {
   const a = demo();
-  const sl = a.json('_psSlides().map(x=>({k:x.kicker,emo:x.emo||"",joke:x.joke||"",dur:x.dur||0,big:x.big,viz:x.viz||""}))');
+  const sl = a.json('_psSlides().map(x=>({k:x.kicker,ico:x.ico||"",joke:x.joke||"",dur:x.dur||0,big:x.big,text:x.text,viz:x.viz||""}))');
   const kick = sl.map(x => x.k);
   assert.equal(kick[0], 'Partner-Story');
   assert.ok(kick.indexOf('Der Trick mit dem Zinseszins') > kick.indexOf('Heute'));
   assert.equal(kick.at(-2), 'Unsere Einschätzung');
   assert.equal(kick.at(-1), 'Kurz gesagt');
-  assert.ok(sl.slice(1).filter(x => x.k !== 'Unsere Einschätzung').every(x => x.emo), 'jede Story außer Start und Einschätzung mit Bild');
+  assert.ok(sl.slice(1).filter(x => x.k !== 'Unsere Einschätzung').every(x => x.ico && a.run(`!!PS_ICONS[${JSON.stringify(x.ico)}]`)), 'jede Story außer Start und Einschätzung mit Symbol');
+  const emoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+  assert.ok(sl.every(x => !emoji.test(x.big + x.text + x.joke + x.viz)), 'keine Emojis (16.10.2026)');
   assert.ok(sl.filter(x => x.joke).length >= 8, 'ab und zu ein Witz');
   assert.equal(sl.find(x => x.k === 'Der Trick mit dem Zinseszins').dur, 9000);
   assert.equal(sl.find(x => x.k === 'Unsere Einschätzung').dur, 12000);
-  assert.match(sl[1].joke, /^Das sind rund [\d.]+ Kugeln Eis 🍦/);
+  assert.match(sl[1].joke, /^Das sind rund [\d.]+ Kugeln Eis – bitte nicht alle auf einmal\.$/);
+  assert.match(sl[1].viz, /<span class="ps-bi" aria-hidden="true"><svg viewBox="0 0 24 24">/, 'Symbole wie in der Vermögensliste');
   assert.match(html, /cur\.style\.animationDuration=_ps\.dur\[i\]\+'ms';/);
 });
 
@@ -69,7 +73,7 @@ test('Einschätzung: Tacho, Punkte wie Budget- und Vermögens-Seite, Hinweis kei
   assert.ok(strip(r.big).startsWith(tiers[a.run(`_psVerdict(${r.pct},${r.tgt})`)]));
   assert.match(r.viz, new RegExp(`stroke-dasharray:${r.pct} 100`));
   assert.match(r.viz, new RegExp(`Ziel ${r.tgt} %`));
-  const tips = [...r.viz.matchAll(/<li class="(ok|todo)"><i aria-hidden="true">(✓|→)<\/i><span>([^<]+)<\/span><\/li>/g)].map(m => [m[1], m[3]]);
+  const tips = [...r.viz.matchAll(/<li class="(ok|todo)"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="[^"]+"\/><\/svg><\/i><span>([^<]+)<\/span><\/li>/g)].map(m => [m[1], m[2]]);
   assert.ok(tips.length >= 2 && tips.length <= 3, tips.join(' | '));
   assert.match(tips[0][1], /^(Aufhören mit|Sicher klappt das Aufhören ab|Bis \d+ gibt es kein sicheres Alter)/);
   const q = Math.round(r.rate * 100);
@@ -88,21 +92,65 @@ test('Sparen: Sparquote = (Einnahmen − Ausgaben) ÷ Einnahmen wie auf der Budg
   assert.match(strip(r.text), new RegExp(`^legt ihr zur Seite – ${Math.round(r.q.savings * 100)} % von`));
 });
 
-test('Große Momente: Bild je Ereignis nach dem Namen, Zuflüsse als Geschenk', () => {
+test('Große Momente: Symbol je Ereignis nach dem Namen, Zuflüsse als Geschenk', () => {
   const a = demo();
-  const emo = e => a.run(`_psEventEmo(${JSON.stringify(e)})`);
-  assert.equal(emo({ name: 'Neues Auto', from: 'Cash' }), '🚗');
-  assert.equal(emo({ name: 'Renovierung Küche', from: 'Cash' }), '🏠');
-  assert.equal(emo({ name: 'Weltreise', from: 'Cash' }), '✈️');
-  assert.equal(emo({ name: 'Erbschaft', from: '' }), '🎁');
-  assert.equal(emo({ name: 'Irgendwas', from: '' }), '🎁');
-  assert.equal(emo({ name: 'Irgendwas', from: 'Cash' }), '✨');
+  const emo = e => a.run(`_psEventIcon(${JSON.stringify(e)})`);
+  assert.equal(emo({ name: 'Neues Auto', from: 'Cash' }), 'car');
+  assert.equal(emo({ name: 'Renovierung Küche', from: 'Cash' }), 'house');
+  assert.equal(emo({ name: 'Weltreise', from: 'Cash' }), 'plane');
+  assert.equal(emo({ name: 'Erbschaft', from: '' }), 'gift');
+  assert.equal(emo({ name: 'Irgendwas', from: '' }), 'gift');
+  assert.equal(emo({ name: 'Irgendwas', from: 'Cash' }), 'star');
 });
 
-test('Darstellung: bunte Verläufe, Bild und Witz im Story-Rahmen, weniger Bewegung respektiert', () => {
-  assert.match(html, /\$\{x\.emo\?`<span class="ps-emo" aria-hidden="true">\$\{x\.emo\}<\/span>`:''\}<p class="ps-k">/);
-  assert.match(html, /\$\{x\.joke\?`<p class="ps-joke">\$\{x\.joke\}<\/p>`:''\}/);
-  assert.match(html, /\.ps-s\.on::before\{animation:psBlob 9s/);
-  assert.match(html, /@media \(prefers-reduced-motion:reduce\)\{[^}]*\.ps-s\.on \.ps-emo[^}]*\.ps-s\.on \.ps-gauge \.fg[^}]*\{animation:none\}\}/);
-  assert.match(html, /@media \(max-height:720px\)\{\.ps-s\{padding-top:84px\}/);
+test('Neues Design wie in der iOS-App: Farbwelt, Stichwort, Überschrift, Zahl und Grafik je Story, ohne Witz-Zeilen', () => {
+  const a = demo();
+  const sl = a.json('_psSlides().map(x=>({k:x.kicker,joke:x.joke||"",scr:x.scr}))');
+  assert.ok(sl.every(x => x.scr && a.run(`!!PS_MOODS[${JSON.stringify(x.scr.mood)}]`)), 'jede Story mit Farbwelt');
+  assert.equal(sl[0].scr.mood, 'violet');
+  assert.equal(sl[0].scr.note, 'Alle Beträge in heutiger Kaufkraft.');
+  assert.equal(sl.at(-1).scr.mood, 'plum');
+  assert.equal(sl.at(-1).scr.art.k, 'outro');
+  const by = k => sl.find(x => x.k === k).scr;
+  assert.equal(by('Heute').title, 'Das habt ihr schon aufgebaut.');
+  assert.equal(by('Heute').art.k, 'bars');
+  assert.equal(by('Jeden Monat').sub, 'legt ihr zur Seite.');
+  assert.ok(by('Jeden Monat').prom);
+  assert.equal(by('Der Trick mit dem Zinseszins').art.balls.length, 4);
+  assert.equal(by('Phase 1 · Ansparen').art.k, 'timeline');
+  assert.equal(by('Phase 3 · Vorruhestand').title, 'Montag.\n9 Uhr.\nKein Meeting.');
+  assert.equal(by('Und wenn die Börse schwächelt?').count.u, '%');
+  const v = sl.find(x => x.k === 'Unsere Einschätzung');
+  const tier = a.run(`(()=>{const d=_psData();return _psVerdict(d.pct,Math.round(d.s.safety));})()`);
+  assert.equal(v.scr.mood, ['forest', 'lagoon', 'amber', 'rose'][tier]);
+  assert.match(v.scr.art.fine, /^Keine Anlageberatung/);
+  // Anzeige: keine Witz-Zeile, Hinweis nur auf der ersten Story
+  const html0 = a.run('_psScreenHTML(_psSlides()[0].scr,true)');
+  const all = a.run('_psSlides().map((x,i)=>_psScreenHTML(x.scr,i===0)).join("")');
+  assert.ok(sl.filter(x => x.joke).every(x => !all.includes(x.joke)), 'Witz-Zeilen entfallen');
+  assert.match(html0, /class="ps-hint"/);
+  assert.equal((all.match(/class="ps-hint"/g) || []).length, 1);
+  assert.equal((all.match(/<section class="ps-s/g) || []).length, sl.length);
+});
+
+test('Grafiken: Zeitstrahl-Jahre, Kalenderblatt mit dem ersten Montag', () => {
+  const a = demo();
+  assert.deepEqual(a.json('_psTicks(2026,2035,2045).map(t=>t.y)'), [2026, 2030, 2035, 2040, 2045]);
+  assert.deepEqual(a.json('_psTicks(2026,2030,2033).map(t=>t.y)'), [2026, 2030, 2033]);
+  const m = a.json('_psMonth(1980,60.5)');
+  assert.equal(m.year, 2040); assert.equal(m.name, 'Juli');
+  assert.equal(new Date(Date.UTC(m.year, 6, m.hl)).getUTCDay(), 1, 'markierter Tag ist ein Montag');
+  assert.ok(m.hl >= 1 && m.hl <= 7, 'erster Montag im Monat');
+  assert.equal(m.days, 31);
+  const cal = a.run('_psArt({k:"calendar",m:_psMonth(1980,60.5)})');
+  assert.match(cal, new RegExp(`<span class="hl">${m.hl}<svg`));
+});
+
+test('Darstellung: Farbwelt als Verlauf mit Lichtkugeln, kompakt unter 720px Höhe, weniger Bewegung respektiert', () => {
+  assert.match(html, /<div class="ps-bg" aria-hidden="true"><i class="ps-orb o1"><\/i><i class="ps-orb o2"><\/i><i class="ps-orb o3"><\/i><\/div>/);
+  assert.match(html, /sun:\['#ffe15a','#ffaa45','#ff5e8e','#fff3b0','#ff6a7e','#2a0a2e'\]/, 'dunkle Schrift auf Gelb');
+  assert.match(html, /@container \(max-height:719\.98px\)\{/);
+  assert.match(html, /@media \(prefers-reduced-motion:reduce\)\{\.ps-s,\.ps-s \*,\.ps-s \*::before,\.ps-s \*::after\{animation:none!important\}/);
+  assert.match(html, /cur\.style\.animationDuration=_ps\.dur\[i\]\+'ms';/);
+  assert.match(html, /_ps\.el\.querySelector\('\.ps-frame'\)\.style\.setProperty\('--pink'/);
 });
