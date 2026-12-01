@@ -2484,6 +2484,8 @@ body.dark .kpi-item.kpi-active,body.dark .kpi-item:not(.flipped):active{backgrou
 @media (max-width:767px){.app-content{padding-bottom:calc(28px + env(safe-area-inset-bottom))}}
 .ds-toast{bottom:calc(28px + env(safe-area-inset-bottom))}
 .sidebar-toggle{position:relative}
+/* Installierte iPhone-App: Menü-Inhalt wie die Kopfzeile unterhalb des Unschärfe-Verlaufs unter der Statusleiste; das X steht auf Höhe der Kopfzeilen-Knöpfe */
+@media (display-mode: standalone) and (max-width:767px){.sidebar{padding-top:calc(env(safe-area-inset-top) + 24px)}}
 </style>
 
 <!-- Pull to Refresh Indicator -->

@@ -1,4 +1,4 @@
-const CACHE='verm-v159';
+const CACHE='verm-v160';
 const ASSETS=[
   './index.html',
   './data-store.js?v=33',
