@@ -2331,18 +2331,23 @@ body.dark .ob-welcome-waves .wd{fill:#f2efe9;fill-opacity:.85}
   .kpi-label{font-size:13px}
   .kpi-delta{font-size:12.5px}
 
-  /* Vermögen: Kacheln 2×2 und die Zusammensetzung in der rechten Spalte, so hoch wie die Bühne */
-  #page-home .app-content{grid-template-areas:"hero rail" "chart rail" "range rail" "flow flow"}
-  #page-home .hero{grid-area:hero}
-  #page-home .chart-section{grid-area:chart}
+  /* Vermögen (Dez 2026, Wunsch): oben die große Zahl, darunter der Chart flach über die volle Breite, darunter
+     links die Zusammensetzung, rechts die vier Kacheln 2×2 und darunter die Vermögensentwicklung. Vorher stand der
+     Chart hoch und schmal links neben einer Spalte mit Kacheln und Liste. Die letzte Zeile (1fr) nimmt die
+     überschüssige Höhe der langen Liste auf, damit zwischen Kacheln und Vermögensentwicklung keine Lücke entsteht. */
+  #page-home .app-content{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto auto 1fr;
+    grid-template-areas:"hero hero" "chart chart" "range range" "list kpis" "list flow" "list .";row-gap:0}
+  #page-home .hero{grid-area:hero;padding:4px 0 0}
+  #page-home .kpi-and-assets-wrapper{display:contents}
+  #page-home .kpi-and-assets-wrapper .kpi-grid{grid-area:kpis;align-self:start;grid-template-columns:1fr 1fr;gap:12px;padding:0;margin-top:32px}
+  #page-home .kpi-and-assets-wrapper .kpi-item{height:104px}
+  #page-home .chart-section{grid-area:chart;padding:20px 0 0}
+  #page-home .chart-wrap{height:clamp(300px,44vh,500px)}
   #page-home .range-bar{grid-area:range}
-  #page-home .flow-section{grid-area:flow;margin-top:32px}
-  #page-home .kpi-and-assets-wrapper{grid-area:rail;align-self:stretch;display:flex;flex-direction:column;gap:12px;padding:6px 0 0}
-  #page-home .kpi-and-assets-wrapper .kpi-grid{grid-template-columns:1fr 1fr;gap:12px;padding:0}
-  #page-home .kpi-and-assets-wrapper .kpi-item{height:112px}
-  #page-home .kpi-and-assets-wrapper .kpi-val{font-size:28px}
-  #page-home .structure-section-ipad{display:block;flex:1;position:relative;min-height:220px;max-height:none;overflow:visible;padding:0}
+  #page-home .structure-section-ipad{grid-area:list;display:block;position:static;min-height:0;margin-top:32px;padding:0;align-self:start}
+  #page-home #legendAssets-ipad{position:static;inset:auto;overflow:visible}
   #page-home .structure-section-mobile{display:none}
+  #page-home .flow-section{grid-area:flow;grid-column:auto;margin-top:12px;align-self:start;min-width:0}
 
   /* Prognose: Ergebnis, Annahmen und Kennzahlen rechts neben dem Chart */
   #page-lifetime .app-content{grid-template-areas:"hero rail" "chart rail" "range rail"}
@@ -4153,6 +4158,8 @@ function _fitHomeChart(){
   const wraps=[wrap,document.querySelector('#page-lifetime .chart-wrap')].filter(Boolean);
   const clear=()=>wraps.forEach(w=>{if(w.style.height)w.style.height='';});
   if(!(window.matchMedia&&window.matchMedia('(min-width:768px)').matches)){clear();return;}
+  /* Mac-Ansicht (Dez 2026): Der Chart ist flach über die volle Breite, seine Höhe kommt aus dem CSS */
+  if(window.matchMedia('(min-width:1280px)').matches){clear();return;}
   if(page.classList.contains('active')&&wrap.offsetHeight){
     const det=page.querySelector('#flowSection.open .flow-details');
     _homeRest=_pageBottom(page)-wrap.offsetHeight-(det?det.offsetHeight:0);
@@ -12857,10 +12864,14 @@ function renderLifetimePageCalcs(){
   if(ml){
     let h='';
     if(inc.length){
-      const shade=i=>`color-mix(in srgb,var(--green) ${[100,62,38,22][i%4]}%,var(--bg3))`;
       const A=ic.start,base=Math.max(ic.need,A.sum)||1;
+      /* Dez 2026: Farben absteigend nach Betrag – das größte Einkommen zum Rentenbeginn am kräftigsten, jedes kleinere
+         heller, ohne dass sich ein Ton wiederholt. Der Balken zeigt die Teile in derselben Reihenfolge. */
+      const act=inc.map((x,i)=>({x,i})).filter(o=>o.x.on(A.age)).sort((p,q)=>q.x.v-p.x.v),rank={};
+      act.forEach((o,r)=>{rank[o.i]=r;});
+      const shade=i=>`color-mix(in srgb,var(--green) ${act.length<=1?100:Math.round(100-rank[i]*78/(act.length-1))}%,var(--bg3))`;
       h+=`<div class="v2-inc"><div class="v2-inc-t">${L('Einkommen im Ruhestand','Income in retirement')}</div><div class="v2-inc-v">${Math.round(A.sum).toLocaleString('de-DE')}<small>€ / Monat</small></div>`;
-      h+=`<div class="v2-inc-bar">${inc.map((x,i)=>x.on(A.age)?`<i style="width:${(x.v/base*100).toFixed(2)}%;background:${shade(i)}"></i>`:'').join('')}</div>`;
+      h+=`<div class="v2-inc-bar">${act.map(o=>`<i style="width:${(o.x.v/base*100).toFixed(2)}%;background:${shade(o.i)}"></i>`).join('')}</div>`;
       if(ic.need>0)h+=`<div class="v2-inc-cap">${L('Mit ','At ')}${_ageTxt(A.age)}: ${A.cov>=1?L('deckt deinen Bedarf von ','covers your need of ')+fmt(ic.need):L('deckt ','covers ')+Math.round(A.cov*100)+L(' % deines Bedarfs von ',' % of your need of ')+fmt(ic.need)}</div>`;
       if(ic.steady&&(Math.abs(ic.steady.sum-A.sum)>0.5||Math.abs(ic.steady.age-A.age)>1e-9))h+=`<div class="v2-inc-cap">${L('Lebenslang ab ','Lifelong from ')}${_ageTxt(ic.steady.age)}: ${fmt(Math.round(ic.steady.sum))}${ic.need>0?' ('+Math.round(ic.steady.cov*100)+' %)':''}</div>`;
       /* je Person gegliedert (14.10.2026): Ich, weitere Personen, Haushalt; Zwischensumme zum Rentenbeginn */

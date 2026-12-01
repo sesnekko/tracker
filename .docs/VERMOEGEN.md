@@ -215,8 +215,14 @@ Die Karte zeigt:
 Auf-/Zuklappen merkt sich `ui-open-flow`.
 
 **Kacheln auf dem iPhone**: Unter 768 px sind „Bruttovermögen“ und „Verbindlichkeiten“
-ausgeblendet (CSS Z. ≈946); sichtbar bleiben „Liquides“ und „Illiquides Vermögen“. Der
-Kachel-Filter für Verbindlichkeiten ist dort nicht erreichbar.
+ausgeblendet (CSS Z. ≈946); sichtbar bleiben „Illiquide“ und „Liquide“ (seit Dez 2026 kurz beschriftet,
+Rückseite und Hero-Bezeichnung mit vollem Namen). Der Kachel-Filter für Verbindlichkeiten ist dort nicht erreichbar.
+
+**Mac-Ansicht (ab 1280 px, seit Dez 2026)**: oben die große Zahl, darunter der Chart flach über die volle Breite
+(Höhe `clamp(300px,44vh,500px)` aus dem CSS, `_fitHomeChart` greift hier nicht), darunter links die Zusammensetzung,
+rechts die vier Kacheln 2×2 und darunter die Vermögensentwicklung. Der Wrapper
+`.kpi-and-assets-wrapper` ist dort `display:contents`, damit Kacheln und Liste eigene Rasterfelder bekommen.
+iPad (768–1279 px) bleibt unverändert.
 
 ### 4.6 Live-Kurse
 
