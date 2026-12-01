@@ -212,8 +212,12 @@ Ereignisse, Konten und Budgetposten behalten beim Umbenennen ihre ID.
   Daten vor der letzten Umstellung auf ein neues Schema (`vermoegen-data-v1-before-update`, Review P37), Datei
   `vermoegen_vor-update_vN.json`.
 - **Wiederherstellen** (`handleDataUpload`):
-  - JSON: prüfen (`AssetsData.validate`), Rückfrage mit Stand, Anzahl Monate und Positionen,
-    dann **vollständig ersetzen** (`importBackup`) und neu laden.
+  - JSON: prüfen (`AssetsData.validate`), dann **Vorschau** wie in der iOS-App (`_importPreview`, Sheet „Vorschau“):
+    Kopfkarte mit Zeitpunkt und Format, Zahl und Spanne der Monate, grüne Kachel je Jahr (kräftiger je mehr Monate),
+    Chips mit Positionen, Verbindlichkeiten, Gruppen, Archivierten; darunter „Wird übernommen“ (`_importSummary`) und
+    der Hinweis. Gibt es schon Daten, heißt der Knopf „Ersetzen“ und es folgt die Rückfrage „Alle Daten ersetzen?“
+    (Abbrechen lässt die Vorschau offen); auf leerem Gerät „Übernehmen“ ohne Rückfrage. Danach **vollständig ersetzen**
+    (`importBackup`) und neu laden. Fehler erscheinen als Hinweis „Import fehlgeschlagen“ (`_importFailed`).
   - CSV: altes Format über `handleCsvUpload`, **ergänzt** Monate, statt zu ersetzen
     (Transaktion, Rollback bei Fehlern).
 - **Alle Daten löschen** (`resetApp`): Rückfrage, `appStorage.clear()`, neu laden.

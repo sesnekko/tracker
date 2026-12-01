@@ -477,7 +477,7 @@ test('P54: speichert während der Import-Rückfrage ein anderes Fenster, wird ni
     await stateIs(B, 'writer');
   };
   B.context.file = { name: 'sicherung.json', text: async () => JSON.stringify(imported) };
-  B.run("_ask=async()=>{await during();return true;};showImportError=m=>{globalThis.__importError=m;};location.reload=()=>{globalThis.__reloaded=true;}");
+  B.run("_importPreview=async()=>{await during();return true;};showImportError=m=>{globalThis.__importError=m;};location.reload=()=>{globalThis.__reloaded=true;}");
   await B.run('handleDataUpload({target:{files:[file],value:"x"}})');
   assert.equal(settings(b.shared).inflationPercent, 7, 'die Speicherung des anderen Fensters bleibt');
   assert.equal(settings(b.shared).monthlySpending, 3200, 'nichts importiert');
