@@ -159,7 +159,8 @@ Weitere Regeln:
 - Anteil = Wert ÷ Summe der positiven Gruppen.
 - Veränderung = zum Vormonat (`_prevDetails`).
 - Eine Gruppe mit nur einer Position trägt deren Namen (`_groupDisplayName`).
-- Seit Dez 2026 ohne Symbol (Wunsch): Zeile = Name, Anteil · Art, Wert, Veränderung. `_v2Icon` nutzt nur noch die Partner-Story. Tab-Leiste und Seitenleiste zeigen ebenfalls nur Text, die aktive Seite fett.
+- Seit Dez 2026 ohne Symbol (Wunsch): Zeile = Name, Anteil · Art, Wert, Veränderung. `_v2Icon` nutzt nur noch die Partner-Story. Die Seitenleiste zeigt ebenfalls nur Text, die aktive Seite fett. Seit Dez 2026 gibt es auch auf dem iPhone keine Tab-Leiste mehr: wie auf dem iPad öffnet der Menü-Knopf oben links die seitliche Leiste (der rote Hinweispunkt für die Daten-Seite sitzt dann am Menü-Knopf).
+- Kacheln werden wie Listenzeilen hervorgehoben: ausgewählt, getippt oder mit der Maus darüber leicht grau hinterlegt, ohne Rahmen und ohne Bewegung.
 
 ### 4.4 Asset-Details (`showAssetDetail`)
 

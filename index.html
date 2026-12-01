@@ -2454,11 +2454,16 @@ label,.ds-l,.ob-l,.lp-cell small,.v2-ap-field>span{-webkit-hyphens:auto;hyphens:
 /* ── Kacheln im Stil „Glas & Tinte“ (Dez 2026) ──
    Papierkarte mit weichem Schatten und großem Radius, Beschriftung klein in Versalien (Geist Mono),
    Wert in Geist 500 mit € in voller Größe, beim Tippen gibt die Kachel leicht nach. */
-.kpi-item{border-radius:22px;box-shadow:0 1px 0 rgba(255,255,255,.85) inset,0 1px 2px rgba(50,40,24,.06),0 18px 34px -24px rgba(50,40,24,.38);transition:box-shadow .3s ease,transform .35s cubic-bezier(.34,1.5,.5,1)}
+.kpi-item{border-radius:22px;box-shadow:0 1px 0 rgba(255,255,255,.85) inset,0 1px 2px rgba(50,40,24,.06),0 18px 34px -24px rgba(50,40,24,.38);transition:background-color .2s,box-shadow .3s ease,transform .35s cubic-bezier(.4,0,.2,1)}
 body.dark .kpi-item{box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 20px 36px -24px rgba(0,0,0,.9)}
-.kpi-item:not(.flipped):active{transform:scale(.97)}
-.kpi-item.kpi-active{box-shadow:0 1px 0 rgba(255,255,255,.85) inset,0 1px 2px rgba(50,40,24,.06),0 18px 34px -24px rgba(50,40,24,.38),inset 0 0 0 1.5px var(--ink)}
-body.dark .kpi-item.kpi-active{box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 20px 36px -24px rgba(0,0,0,.9),inset 0 0 0 1.5px var(--ink)}
+/* Hervorhebung wie die Listenzeilen (Dez 2026, Wunsch): ausgewählt, getippt oder mit der Maus darüber wird die Kachel
+   leicht grau hinterlegt (dieselbe Füllung wie var(--fill) auf der Karte), ohne Rahmen und ohne Bewegung */
+.kpi-item.kpi-active,.kpi-item:not(.flipped):active{background:color-mix(in srgb,var(--ink) 7%,var(--card))}
+body.dark .kpi-item.kpi-active,body.dark .kpi-item:not(.flipped):active{background:color-mix(in srgb,var(--ink) 9%,var(--card))}
+@media (hover:hover) and (pointer:fine){
+  .kpi-item:hover:not(.flipped){transform:none;background:color-mix(in srgb,var(--ink) 7%,var(--card));box-shadow:0 1px 0 rgba(255,255,255,.85) inset,0 1px 2px rgba(50,40,24,.06),0 18px 34px -24px rgba(50,40,24,.38)}
+  body.dark .kpi-item:hover:not(.flipped){background:color-mix(in srgb,var(--ink) 9%,var(--card));box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 20px 36px -24px rgba(0,0,0,.9)}
+}
 .kpi-item.flipped{box-shadow:0 18px 48px rgba(0,0,0,.16)}
 .kpi-face-front,.kpi-face-back{border-radius:22px}
 .kpi-label{font-family:'Geist Mono',ui-monospace,monospace;font-size:10px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;line-height:18px;height:18px}
@@ -2477,6 +2482,14 @@ body.dark .kpi-item.kpi-active{box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 
 .nav-btn.active{font-weight:600}
 .nav-btn.has-dot::after{top:calc(50% - 13px);left:calc(50% + 21px);width:7px;height:7px}
 .sidebar-item.active{font-weight:600}
+/* ── iPhone wie iPad (Dez 2026, Wunsch): keine Tab-Leiste unten, die Seiten öffnet der Menü-Knopf oben links
+   (seitliche Leiste). Die Tab-Leiste bleibt im Markup, weil die Seitenwechsel-Logik sie mitführt. ── */
+.bottom-nav{display:none!important}
+@media (max-width:1279px){.sidebar-toggle{display:flex}}
+@media (max-width:767px){.app-content{padding-bottom:calc(28px + env(safe-area-inset-bottom))}}
+.ds-toast{bottom:calc(28px + env(safe-area-inset-bottom))}
+.sidebar-toggle{position:relative}
+.sidebar-toggle.has-dot::after{content:'';position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--bg)}
 </style>
 
 <!-- Pull to Refresh Indicator -->
@@ -8595,6 +8608,7 @@ function _monthNotif(force){
   const due=force||_monthDue();
   const nav=document.querySelector('.nav-btn[data-page="import"]');if(nav)nav.classList.toggle('has-dot',due);
   const side=document.querySelector('.sidebar-item[data-page="import"]');if(side)side.classList.toggle('has-dot',due);
+  const tg=document.getElementById('sidebarToggle');if(tg)tg.classList.toggle('has-dot',due);
   const el=document.getElementById('monthNotif');if(!el)return;
   if(!due){if(!el.hidden)_notifOut(el,'up');return;}
   let dismissed=null;try{dismissed=localStorage.getItem(MONTH_REMINDER_KEY);}catch(error){}
