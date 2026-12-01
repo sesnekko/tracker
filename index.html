@@ -1499,7 +1499,6 @@ select.ds-in{padding-right:28px;text-align:left;background-image:linear-gradient
 .ds-danger{display:block;width:100%;margin-top:26px;min-height:48px;border:none;border-radius:12px;background:var(--card);color:var(--red);font:inherit;font-size:15px;cursor:pointer}
 .ds-danger:active{opacity:.75}
 .ds-delta.up{color:var(--green)} .ds-delta.down{color:var(--red)}
-.v2-t2.ds-warn{color:var(--red)}
 .picker-overlay{z-index:500}.picker-popup{z-index:501}
 .picker-popup .picker-popup-title{text-align:center;font-size:15px;font-weight:600;color:var(--ink);margin:0 0 10px}
 .picker-popup .picker-popup-title[hidden],.picker-actions[hidden]{display:none}
@@ -1572,8 +1571,6 @@ body.dark .ask{background:var(--bg2);box-shadow:0 0 0 .5px var(--border),0 18px 
 #dsBody .ms-price-row[hidden]{display:none}
 #dsBody .ms-price-row .ds-l{padding-left:14px;font-size:14px;color:var(--muted)}
 .nav-btn,.sidebar-item{position:relative}
-.nav-btn.has-dot::after{content:'';position:absolute;top:7px;left:calc(50% + 9px);width:8px;height:8px;border-radius:50%;background:var(--red)}
-.sidebar-item.has-dot::after{content:'';position:absolute;top:50%;right:12px;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--red)}
 .ds-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:450;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:20px;padding:9px 18px;font-size:14px;font-weight:500;transition:opacity .2s,transform .25s;width:max-content;max-width:calc(100vw - 32px);text-align:center}
 .ds-toast.show{opacity:1;transform:translate(-50%,0)}
 @media(min-width:768px){.ds-toast{bottom:32px}}
@@ -2237,7 +2234,6 @@ body.dark .ob-welcome-waves .wd{fill:#f2efe9;fill-opacity:.85}
 .dp-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:84px;border:0;border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dp-tile:active{background:var(--fill)}
 .dp-tile svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.dp-tile.has-badge::after{content:'';position:absolute;top:12px;right:14px;width:8px;height:8px;border-radius:50%;background:var(--red)}
 .cd-seg button{min-width:0;padding:6px 10px;font-size:14px}
 .cd-help{margin:10px 2px 0}
 .ns-head{padding:14px 16px 6px}
@@ -2480,7 +2476,6 @@ body.dark .kpi-item.kpi-active,body.dark .kpi-item:not(.flipped):active{backgrou
 .nav-btn svg,.sidebar-item svg{display:none}
 .nav-btn{font-size:13px;letter-spacing:0;font-weight:400}
 .nav-btn.active{font-weight:600}
-.nav-btn.has-dot::after{top:calc(50% - 13px);left:calc(50% + 21px);width:7px;height:7px}
 .sidebar-item.active{font-weight:600}
 /* ── iPhone wie iPad (Dez 2026, Wunsch): keine Tab-Leiste unten, die Seiten öffnet der Menü-Knopf oben links
    (seitliche Leiste). Die Tab-Leiste bleibt im Markup, weil die Seitenwechsel-Logik sie mitführt. ── */
@@ -2489,7 +2484,6 @@ body.dark .kpi-item.kpi-active,body.dark .kpi-item:not(.flipped):active{backgrou
 @media (max-width:767px){.app-content{padding-bottom:calc(28px + env(safe-area-inset-bottom))}}
 .ds-toast{bottom:calc(28px + env(safe-area-inset-bottom))}
 .sidebar-toggle{position:relative}
-.sidebar-toggle.has-dot::after{content:'';position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--bg)}
 </style>
 
 <!-- Pull to Refresh Indicator -->
@@ -6173,6 +6167,52 @@ function setupBottomNav(){
   close.addEventListener('click',closeSidebar);
   overlay.addEventListener('click',closeSidebar);
 
+  /* Wischgeste (iPhone/iPad): vom linken Rand nach rechts zieht das Menü heraus, nach links schiebt es zurück.
+     Das Menü folgt dem Finger; beim Loslassen entscheiden Weg und Tempo. */
+  (function(){
+    const EDGE=24;let g=null;
+    const blocked=()=>window.matchMedia('(min-width:1280px)').matches||_sheetOpen||!!document.querySelector('.ask-overlay,#dsOverlay.show');
+    const width=()=>sidebar.getBoundingClientRect().width||240;
+    function set(px){/* px: sichtbarer Teil des Menüs */
+      const w=width(),p=Math.max(0,Math.min(w,px));
+      sidebar.style.transform=`translateX(${p-w}px)`;
+      overlay.style.display='block';overlay.style.opacity=String(p/w);
+    }
+    function reset(){sidebar.style.transition=sidebar.style.transform='';overlay.style.transition=overlay.style.display=overlay.style.opacity='';}
+    window.addEventListener('touchstart',e=>{
+      g=null;if(e.touches.length!==1||blocked())return;
+      const t=e.touches[0],open=sidebar.classList.contains('open');
+      if(!open&&t.clientX>EDGE)return;
+      g={open,x:t.clientX,y:t.clientY,t:Date.now(),drag:false,last:t.clientX,lt:Date.now(),v:0};
+    },{passive:true,capture:true});
+    window.addEventListener('touchmove',e=>{
+      if(!g)return;
+      const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
+      if(!g.drag){
+        if(Math.abs(dx)<8&&Math.abs(dy)<8)return;
+        /* Nur waagerecht und in die passende Richtung, sonst bleibt es beim Scrollen */
+        if(Math.abs(dy)>Math.abs(dx)*.8||(g.open?dx>0:dx<0)){g=null;return;}
+        g.drag=true;sidebar.style.transition='none';overlay.style.transition='none';
+      }
+      const now=Date.now();if(now>g.lt){g.v=(t.clientX-g.last)/(now-g.lt);g.last=t.clientX;g.lt=now;}
+      if(e.cancelable)e.preventDefault();e.stopPropagation();
+      set(g.open?width()+dx:dx);
+    },{passive:false,capture:true});
+    function end(e){
+      if(!g)return;const s=g;g=null;if(!s.drag)return;
+      if(e&&e.cancelable)e.preventDefault();
+      const w=width(),vis=w+(new DOMMatrixReadOnly(getComputedStyle(sidebar).transform).m41||0);
+      const v=Date.now()-s.lt<80?s.v:0;/* Finger stand vor dem Loslassen still: nur der Weg zählt */
+      const open=v>.4?true:v<-.4?false:vis>w/2;
+      reset();
+      /* Ohne Übergangs-Unterbrechung vom Fingerpunkt aus weiterlaufen lassen */
+      sidebar.style.transform=`translateX(${vis-w}px)`;void sidebar.offsetWidth;sidebar.style.transform='';
+      if(open)openSidebar();else closeSidebar();
+    }
+    window.addEventListener('touchend',end,{passive:false,capture:true});
+    window.addEventListener('touchcancel',()=>{if(g&&g.drag){g=null;reset();if(sidebar.classList.contains('open'))openSidebar();else closeSidebar();}g=null;},{capture:true});
+  })();
+
   document.querySelectorAll('.sidebar-item').forEach(item=>{
     item.addEventListener('click',()=>{
       navigateToPage(item.dataset.page);
@@ -7566,11 +7606,9 @@ const BACKUP_KEY='vermoegen-last-backup';
 function _lastBackup(){try{const t=localStorage.getItem(BACKUP_KEY);return t&&isFinite(Date.parse(t))?new Date(t):null;}catch(error){return null;}}
 function _refreshBackupInfo(){
   const t=_lastBackup(),days=t?Math.floor((Date.now()-t.getTime())/864e5):null;
-  const tile=document.getElementById('dataTile');if(tile)tile.classList.toggle('has-badge',(!t||days>30)&&hasOnboardingData(appStorage.document()));
   const bu=document.getElementById('beforeUpdateRow');if(bu){const b=appStorage.backupBeforeUpdate();bu.hidden=!b;const sub=document.getElementById('beforeUpdateSub');if(b&&sub&&b.version)sub.textContent=L('Unveränderte Daten der Version ','Unchanged data of version ')+b.version;}
   const el=document.getElementById('backupSub');if(!el)return;
   el.textContent=!t?'Noch keine Sicherung · empfohlen':'Zuletzt '+(days<1?'heute':days===1?'gestern':'vor '+days+' Tagen');
-  el.classList.toggle('ds-warn',!t||days>30);
 }
 function _backupDone(){try{localStorage.setItem(BACKUP_KEY,new Date().toISOString());}catch(error){}_refreshBackupInfo();_nsRefresh();_toast('Sicherung erstellt');}
 function exportBackup(){
@@ -8606,9 +8644,7 @@ function _monthDue(){
 }
 function _monthNotif(force){
   const due=force||_monthDue();
-  const nav=document.querySelector('.nav-btn[data-page="import"]');if(nav)nav.classList.toggle('has-dot',due);
-  const side=document.querySelector('.sidebar-item[data-page="import"]');if(side)side.classList.toggle('has-dot',due);
-  const tg=document.getElementById('sidebarToggle');if(tg)tg.classList.toggle('has-dot',due);
+  /* Keine Punkte an Menü, Daten oder Sicherung: die Erinnerung zeigt nur die Karte auf der Vermögensseite */
   const el=document.getElementById('monthNotif');if(!el)return;
   if(!due){if(!el.hidden)_notifOut(el,'up');return;}
   let dismissed=null;try{dismissed=localStorage.getItem(MONTH_REMINDER_KEY);}catch(error){}

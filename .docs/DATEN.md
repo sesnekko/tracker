@@ -221,8 +221,8 @@ Ereignisse, Konten und Budgetposten behalten beim Umbenennen ihre ID.
   - CSV: altes Format über `handleCsvUpload`, **ergänzt** Monate, statt zu ersetzen
     (Transaktion, Rollback bei Fehlern).
 - **Alle Daten löschen** (`resetApp`): Rückfrage, `appStorage.clear()`, neu laden.
-- Der Hinweis „Noch keine Sicherung · empfohlen“ bzw. „Zuletzt vor X Tagen“ und ein Punkt an
-  der Kachel erscheinen ohne Sicherung oder nach mehr als 30 Tagen (`_refreshBackupInfo`).
+- Unter „Sicherung“ steht „Noch keine Sicherung · empfohlen“ bzw. „Zuletzt vor X Tagen“
+  (`_refreshBackupInfo`), neutral grau. Seit Dez 2026 (Wunsch) ohne roten Punkt an der Kachel.
 
 ### 5.3 Hilfe (`tpl-help`)
 
@@ -231,7 +231,7 @@ App kennenlernen (Rundgang), Demo-Daten laden (ersetzt alles nach Rückfrage), V
 ### 5.4 Erinnerungen
 
 - **Monatsstand** (`_monthNotif`): in den ersten 7 Tagen eines Monats.
-  - Mitteilung oben, Punkt an der Navigation, solange der Live-Monat nicht gespeichert ist.
+  - Mitteilung oben, solange der Live-Monat nicht gespeichert ist. Seit Dez 2026 kein Punkt mehr an Menü-Knopf oder Navigation.
   - Wegwischen gilt für diesen Monat.
 - **Kreditverlauf**: einmal je Kredit.
 - **Nächster Schritt**: nach der Einrichtung.

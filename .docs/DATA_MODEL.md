@@ -952,8 +952,8 @@ Unter den Bereichen der Daten-Seite stehen drei Kacheln: „Einstellungen“
 (Bereiche ein- und ausschalten, Erscheinungsbild, Darstellung der Charts),
 „Sicherung“ (Sicherung exportieren, wiederherstellen, alle Daten löschen) und „Hilfe“
 (Rundgang, Demo-Daten). Ein ausgeschalteter Bereich bleibt auf der Daten-Seite als
-Zeile sichtbar; ein Tipp darauf öffnet die Einstellungen. Ein roter Punkt an
-„Sicherung“ erinnert an eine fällige Sicherung (noch nie oder vor mehr als 30 Tagen). Unter
+Zeile sichtbar; ein Tipp darauf öffnet die Einstellungen. „Sicherung“ zeigt das Datum der
+letzten Sicherung, ohne roten Punkt. Unter
 „Einstellungen“ wählt man je Seite (Vermögen, Prognose), wie der Chart
 startet: Zeitraum, Ansicht (mit Asset-Flächen oder nur Linie) und Skala (linear oder
 logarithmisch). Ein Tipp auf den Gesamtwert oben auf der Seite entfernt alle Filter
