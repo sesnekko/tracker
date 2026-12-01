@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="icon-192.png?v=2">
 <title>Assets</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg:#eae8e3;--bg2:#f4f2ed;--bg3:#edebe6;--border:#d2cec6;
@@ -46,7 +46,7 @@ body.dark::after {
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body {
   background:var(--bg);color:var(--text);
-  font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;
+  font-family:'Geist',sans-serif;font-weight:400;font-size:14px;
   min-height:100vh;min-height:100dvh;line-height:1.6;
   -webkit-font-smoothing:antialiased;overflow-x:hidden;letter-spacing:0.01em;
   padding:0 20px;
@@ -69,7 +69,7 @@ body {
 .icon-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .date-btn {
   background:transparent;border:none;color:var(--muted);
-  font-family:'IBM Plex Sans',sans-serif;font-size:14px;
+  font-family:'Geist',sans-serif;font-size:14px;
   padding:5px 10px;border-radius:4px;cursor:pointer;
   transition:color .2s;
 }
@@ -109,7 +109,7 @@ label[data-info]::after, th[data-info]::after, .legend-row[data-info] .legend-na
 }
 .live-popup-close button {
   background:transparent;border:1px solid var(--border);color:var(--muted);
-  font-family:'IBM Plex Sans',sans-serif;font-size:14px;padding:5px 16px;
+  font-family:'Geist',sans-serif;font-size:14px;padding:5px 16px;
   border-radius:3px;cursor:pointer;
 }
 .live-overlay { display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.2); }
@@ -218,7 +218,7 @@ body.iso-mode .hero-label { color:var(--ink); }
 #assetsToggleBtn { margin-left:0; }
 .range-btn {
   background:transparent;border:none;color:var(--muted);
-  font-family:'IBM Plex Sans',sans-serif;font-size:13px;letter-spacing:0.04em;
+  font-family:'Geist',sans-serif;font-size:13px;letter-spacing:0.04em;
   padding:4px 10px;border-radius:4px;cursor:pointer;
   transition:color .2s,background .2s;
 }
@@ -369,7 +369,7 @@ body.dark .range-btn.active{background:color-mix(in srgb,var(--bg3) 90%,transpar
 .import-btn {
   display:block;width:100%;max-width:280px;margin:0 auto;padding:10px 20px;font-size:14px;color:var(--muted);
   background:transparent;border:1px dashed var(--border);border-radius:4px;
-  cursor:pointer;font-family:'IBM Plex Sans',sans-serif;transition:all .2s;
+  cursor:pointer;font-family:'Geist',sans-serif;transition:all .2s;
 }
 .import-btn:active{border-color:var(--ink);color:var(--ink)}
 .csv-msg { display:none;font-size:14px;margin-top:8px; }
@@ -411,7 +411,7 @@ details.input-collapsible[open]>.input-collapsible-summary::before{transform:rot
 .input-group label{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .num-input{
   background:var(--bg);border:1px solid var(--border);color:var(--text);
-  padding:8px 10px;border-radius:4px;font-family:'IBM Plex Sans',sans-serif;
+  padding:8px 10px;border-radius:4px;font-family:'Geist',sans-serif;
   font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s;
   width:100%;min-width:0;min-height:36px;-webkit-appearance:none;appearance:none;
   font-variant-numeric:tabular-nums;box-sizing:border-box;
@@ -426,7 +426,7 @@ body.dark .num-input:focus{box-shadow:0 0 0 2px rgba(232,228,222,0.08)}
 .lt-asset-table th{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);font-weight:500;padding:6px 4px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
 .lt-asset-table td{padding:4px;border-bottom:1px solid color-mix(in srgb,var(--border) 40%,transparent);overflow:hidden;text-overflow:ellipsis}
 .lt-asset-table td:first-child{font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100px}
-.lt-asset-table .lt-ap-input{width:100%;min-width:50px;max-width:80px;padding:5px 6px;border:1px solid var(--border);border-radius:3px;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-variant-numeric:tabular-nums;box-sizing:border-box;-webkit-appearance:none;appearance:none}
+.lt-asset-table .lt-ap-input{width:100%;min-width:50px;max-width:80px;padding:5px 6px;border:1px solid var(--border);border-radius:3px;background:var(--bg);color:var(--text);font-family:'Geist',sans-serif;font-size:12px;font-variant-numeric:tabular-nums;box-sizing:border-box;-webkit-appearance:none;appearance:none}
 .lt-asset-table .lt-ap-input:focus{border-color:var(--ink-soft);outline:none}
 .lt-settings-panel{background:color-mix(in srgb,var(--ink) 6%,var(--bg));border:none;border-radius:6px;overflow:hidden}
 .lt-settings-toggle{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);font-weight:500;padding:14px;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;-webkit-user-select:none;user-select:none}
@@ -487,7 +487,7 @@ select.num-input{padding-right:24px;background-image:linear-gradient(45deg,trans
 .lt-ph-left{justify-content:flex-start;text-align:left}
 .lt-ph-right{justify-content:flex-end;text-align:right}
 .form-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.btn{padding:10px 24px;border-radius:4px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;border:none;transition:all .2s;min-height:44px;touch-action:manipulation}
+.btn{padding:10px 24px;border-radius:4px;font-family:'Geist',sans-serif;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;border:none;transition:all .2s;min-height:44px;touch-action:manipulation}
 .btn-primary{background:var(--ink);color:var(--bg);font-weight:500}
 .btn-primary:active{opacity:0.85}
 .btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
@@ -505,8 +505,8 @@ select.num-input{padding-right:24px;background-image:linear-gradient(45deg,trans
 .tut-toggle::before{content:'';display:inline-block;width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(-45deg);transition:transform .2s;flex:0 0 auto}
 details.tut-section[open]>.tut-toggle::before{transform:rotate(45deg)}
 .tut-body{padding:0 16px 16px;font-size:13px;color:var(--muted);line-height:1.7}
-.tut-body code{background:color-mix(in srgb,var(--border) 30%,transparent);padding:1px 5px;border-radius:3px;font-size:12px;font-family:'IBM Plex Sans',monospace}
-.tut-body pre{background:color-mix(in srgb,var(--bg3) 80%,transparent);border:1px solid color-mix(in srgb,var(--border) 30%,transparent);border-radius:4px;padding:10px 12px;overflow-x:auto;font-size:11px;line-height:1.5;margin:8px 0;font-family:'IBM Plex Sans',monospace;color:var(--text);white-space:pre;-webkit-overflow-scrolling:touch}
+.tut-body code{background:color-mix(in srgb,var(--border) 30%,transparent);padding:1px 5px;border-radius:3px;font-size:12px;font-family:'Geist Mono',ui-monospace,monospace}
+.tut-body pre{background:color-mix(in srgb,var(--bg3) 80%,transparent);border:1px solid color-mix(in srgb,var(--border) 30%,transparent);border-radius:4px;padding:10px 12px;overflow-x:auto;font-size:11px;line-height:1.5;margin:8px 0;font-family:'Geist Mono',ui-monospace,monospace;color:var(--text);white-space:pre;-webkit-overflow-scrolling:touch}
 .tut-body p{margin:6px 0}
 .tut-body strong{color:var(--text);font-weight:500}
 
@@ -519,7 +519,7 @@ details.tut-section[open]>.tut-toggle::before{transform:rotate(45deg)}
 .ob-card{background:color-mix(in srgb,var(--ink) 6%,var(--bg));border:none;border-radius:8px;padding:20px;width:100%;max-width:420px;margin-bottom:16px}
 .ob-card-title{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);font-weight:500;margin-bottom:12px}
 .ob-row{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
-.ob-row input,.ob-row select{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:4px;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:14px}
+.ob-row input,.ob-row select{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:4px;background:var(--bg);color:var(--text);font-family:'Geist',sans-serif;font-size:14px}
 .ob-row select{flex:0 0 auto;min-width:100px}
 .ob-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .ob-list-item{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:4px;font-size:13px;color:var(--text)}
@@ -583,7 +583,7 @@ details.tut-section[open]>.tut-toggle::before{transform:rotate(45deg)}
 .sidebar-item {
   display:flex;align-items:center;gap:12px;
   background:none;border:none;color:var(--muted);cursor:pointer;
-  font-family:'IBM Plex Sans',sans-serif;font-size:15px;letter-spacing:0.02em;
+  font-family:'Geist',sans-serif;font-size:15px;letter-spacing:0.02em;
   padding:12px 12px;border-radius:6px;transition:color .2s,background .2s;
   width:100%;text-align:left;
 }
@@ -609,7 +609,7 @@ body[style*="position: fixed"] .bottom-nav {
 .nav-btn {
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   background:none;border:none;color:var(--muted);cursor:pointer;
-  font-family:'IBM Plex Sans',sans-serif;font-size:11px;letter-spacing:0.04em;
+  font-family:'Geist',sans-serif;font-size:11px;letter-spacing:0.04em;
   padding:6px 12px;transition:color .2s;height:56px;
 }
 .nav-btn.active { color:var(--ink); }
@@ -2446,6 +2446,25 @@ label,.ds-l,.ob-l,.lp-cell small,.v2-ap-field>span{-webkit-hyphens:auto;hyphens:
 /* Karten der Altersvorsorge (Ich, Beamtenversorgung): Felder ohne zweiten Kasten in der Karte, sonst wird die
    Beschriftungsspalte so schmal, dass „Rentenpunkte“ getrennt werden muss */
 #page-import .pv-card>.input-grid,#page-import .pv-card .drv-params .input-grid{background:none;padding:0;border-radius:0}
+/* ── Kacheln im Stil „Glas & Tinte“ (Dez 2026) ──
+   Papierkarte mit weichem Schatten und großem Radius, Beschriftung klein in Versalien (Geist Mono),
+   Wert in Geist 500 mit € in voller Größe, beim Tippen gibt die Kachel leicht nach. */
+.kpi-item{border-radius:22px;box-shadow:0 1px 0 rgba(255,255,255,.85) inset,0 1px 2px rgba(50,40,24,.06),0 18px 34px -24px rgba(50,40,24,.38);transition:box-shadow .3s ease,transform .35s cubic-bezier(.34,1.5,.5,1)}
+body.dark .kpi-item{box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 20px 36px -24px rgba(0,0,0,.9)}
+.kpi-item:not(.flipped):active{transform:scale(.97)}
+.kpi-item.kpi-active{box-shadow:0 1px 0 rgba(255,255,255,.85) inset,0 1px 2px rgba(50,40,24,.06),0 18px 34px -24px rgba(50,40,24,.38),inset 0 0 0 1.5px var(--ink)}
+body.dark .kpi-item.kpi-active{box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 20px 36px -24px rgba(0,0,0,.9),inset 0 0 0 1.5px var(--ink)}
+.kpi-item.flipped{box-shadow:0 18px 48px rgba(0,0,0,.16)}
+.kpi-face-front,.kpi-face-back{border-radius:22px}
+.kpi-label{font-family:'Geist Mono',ui-monospace,monospace;font-size:10px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;line-height:18px;height:18px}
+.kpi-val,#page-home .kpi-val,#page-budget .kpi-val{font-size:22px;font-weight:500;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.kpi-val.kpi-has-eur::after{font-size:inherit;color:inherit;font-weight:inherit}
+.kpi-delta{font-size:12px}
+@media (min-width:768px){
+  .kpi-label{font-size:11px}
+  .kpi-val,#page-home .kpi-val,#page-budget .kpi-val{font-size:26px}
+  .kpi-delta{font-size:13px}
+}
 </style>
 
 <!-- Pull to Refresh Indicator -->
@@ -2565,11 +2584,12 @@ label,.ds-l,.ob-l,.lp-cell small,.v2-ap-field>span{-webkit-hyphens:auto;hyphens:
         </div>
       </div>
     </div>
-    <!-- 21.10.2026 (Gerätetest iPhone): „Illiquides Vermögen“ vor „Liquides Vermögen“, wie in der iOS-App -->
+    <!-- 21.10.2026 (Gerätetest iPhone): „Illiquides Vermögen“ vor „Liquides Vermögen“, wie in der iOS-App.
+         Dez 2026: auf den Kacheln kurz „Illiquide“ und „Liquide“; Rückseite und Hero-Bezeichnung behalten den vollen Namen -->
     <div class="kpi-item" data-kpi="illiquid">
       <div class="kpi-flip-inner">
         <div class="kpi-face-front">
-          <div class="kpi-label">Illiquides Vermögen</div>
+          <div class="kpi-label">Illiquide</div>
           <div class="kpi-val" id="kpi-illiquid">—</div>
           <div class="kpi-delta" id="kpi-illiquid-delta"></div>
         </div>
@@ -2582,7 +2602,7 @@ label,.ds-l,.ob-l,.lp-cell small,.v2-ap-field>span{-webkit-hyphens:auto;hyphens:
     <div class="kpi-item" data-kpi="liquid">
       <div class="kpi-flip-inner">
         <div class="kpi-face-front">
-          <div class="kpi-label">Liquides Vermögen</div>
+          <div class="kpi-label">Liquide</div>
           <div class="kpi-val" id="kpi-liquid">—</div>
           <div class="kpi-delta" id="kpi-liquid-delta"></div>
         </div>
@@ -3006,7 +3026,7 @@ label,.ds-l,.ob-l,.lp-cell small,.v2-ap-field>span{-webkit-hyphens:auto;hyphens:
 </div>
 <div class="ds-toast" id="dsToast" role="status" aria-live="polite"></div>
 
-<script src="i18n-en.js?v=23"></script>
+<script src="i18n-en.js?v=24"></script>
 <script src="data-store.js?v=33"></script>
 <script src="loan-model.js?v=2"></script>
 <script src="loan-history.js?v=1"></script>
@@ -3869,7 +3889,7 @@ function renderNetChart(){
     {label:'Vermögen',data:av,borderColor:grn,backgroundColor:gA,borderWidth:1.2,pointRadius:ns.length>24?0:2,tension:0.35,fill:true,hidden:kpiChartFilter?true:netLineHidden[1]},
     {label:'Verbindlichkeiten',data:lv,borderColor:red,backgroundColor:gL,borderWidth:1.2,pointRadius:ns.length>24?0:2,tension:0.35,fill:true,hidden:kpiChartFilter?true:netLineHidden[2]},
     ...ad
-  ]},options:{...cd(),layout:{padding:{left:0,right:0,top:0,bottom:0}},plugins:{...cd().plugins,legend:{display:false},tooltip:{mode:'nearest',intersect:false,filter:it=>!showAssets||it.dataset._isAsset||it.datasetIndex<3,titleFont:{family:'IBM Plex Sans'},bodyFont:{family:'IBM Plex Sans'},callbacks:{label:c=>c.dataset.label+': '+fmt(c.raw)}}},scales:{
+  ]},options:{...cd(),layout:{padding:{left:0,right:0,top:0,bottom:0}},plugins:{...cd().plugins,legend:{display:false},tooltip:{mode:'nearest',intersect:false,filter:it=>!showAssets||it.dataset._isAsset||it.datasetIndex<3,titleFont:{family:'Geist'},bodyFont:{family:'Geist'},callbacks:{label:c=>c.dataset.label+': '+fmt(c.raw)}}},scales:{
     x:{display:false,min:win.min,max:win.max},
     y:{type:useLogScale?'logarithmic':'linear',display:false,bounds:'data',afterDataLimits:_netYLimits}
   }}});
@@ -13118,7 +13138,7 @@ const _ltMarkerPlugin={
     if(!marks||!marks.length)return;
     const c=chart.ctx,area=chart.chartArea,cs=getComputedStyle(document.body);
     c.save();
-    c.font='11px "IBM Plex Sans",sans-serif';c.textBaseline='bottom';
+    c.font='11px "Geist",sans-serif';c.textBaseline='bottom';
     const vis=marks.map(m=>({...m,x:chart.scales.x.getPixelForValue(m.idx),col:cs.getPropertyValue(m.color).trim()||cs.getPropertyValue('--green').trim()}))
       .filter(m=>isFinite(m.x)&&m.x>=area.left&&m.x<=area.right);
     /* Beschriftungen nebeneinander legen; überschneiden sich die Namen, für alle nur das Alter zeigen */

@@ -98,7 +98,7 @@
     'Dein nächster Schritt': 'Your next step', 'Hinweis schließen': 'Close hint', 'Mitteilung schließen': 'Close message', 'Erinnerung schließen': 'Close reminder',
     'Auf der Daten-Seite warten ein paar Vorschläge, mit denen du nach und nach genauer wirst.': 'A few suggestions on the Data page help you get more precise step by step.',
     'Neuer Monat': 'New month', 'Zeit für deinen Monatsstand. Du änderst nur, was sich bewegt hat – dauert etwa eine Minute.': 'Time for your monthly update. You only change what has moved – takes about a minute.',
-    'liquide': 'liquid', 'Liquide': 'Liquid', 'illiquide': 'illiquid', 'illiquide · nach Kredit': 'illiquid · after loan', 'Vorsorge': 'Pension', 'Gebunden': 'Tied up',
+    'liquide': 'liquid', 'Liquide': 'Liquid', 'illiquide': 'illiquid', 'Illiquide': 'Illiquid', 'illiquide · nach Kredit': 'illiquid · after loan', 'Vorsorge': 'Pension', 'Gebunden': 'Tied up',
     '{0} Positionen · {1} €': '{0} positions · {1} €', '{0} Position · {1} €': '{0} position · {1} €', 'Restschuld {0} €': 'Outstanding {0} €',
     '{0} Vermögenswerte': '{0} assets', '{0} Tsd. €': '{0}k €', '{0} Mio €': '{0} M €', 'Selten geändert ({0})': 'Rarely changed ({0})',
 

@@ -1,4 +1,4 @@
-const CACHE='verm-v155';
+const CACHE='verm-v156';
 const ASSETS=[
   './index.html',
   './data-store.js?v=33',
@@ -10,10 +10,10 @@ const ASSETS=[
   './icon-192.png?v=2',
   './icon-512.png?v=2',
   './logo-a.png?v=1',
-  './i18n-en.js?v=23',
+  './i18n-en.js?v=24',
   'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js',
   'https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js',
-  'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap'
+  'https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap'
 ];
 
 self.addEventListener('install',e=>{

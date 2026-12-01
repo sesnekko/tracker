@@ -52,7 +52,7 @@ Ladereihenfolge: `i18n-en.js` → `data-store.js` → `loan-model.js` → `loan-
 
 Externe Bibliotheken:
 - Chart.js 4.4.1 und chartjs-plugin-datalabels über jsDelivr,
-- IBM Plex Sans über Google Fonts.
+- Geist und Geist Mono über Google Fonts (seit Dez 2026, vorher IBM Plex Sans).
 
 Netzwerk:
 - Kurse: Kraken direkt; Yahoo über den eigenen Proxy `finance-proxy.atracker.workers.dev`.
