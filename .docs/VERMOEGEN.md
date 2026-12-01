@@ -159,7 +159,7 @@ Weitere Regeln:
 - Anteil = Wert ÷ Summe der positiven Gruppen.
 - Veränderung = zum Vormonat (`_prevDetails`).
 - Eine Gruppe mit nur einer Position trägt deren Namen (`_groupDisplayName`).
-- Das Symbol kommt aus Namen und Kategorie (`_v2Icon`).
+- Seit Dez 2026 ohne Symbol (Wunsch): Zeile = Name, Anteil · Art, Wert, Veränderung. `_v2Icon` nutzt nur noch die Partner-Story. Tab-Leiste und Seitenleiste zeigen ebenfalls nur Text, die aktive Seite fett.
 
 ### 4.4 Asset-Details (`showAssetDetail`)
 

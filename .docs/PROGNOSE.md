@@ -495,10 +495,10 @@ und Kennzahlen nur die Liste und oben „Zurück zur Prognose“, das die normal
 Auf dem iPhone rollt die Seite beim Öffnen zum Chart und beim Schließen zurück zur Ergebnis-Karte. Der Zustand
 gilt für die Sitzung (nicht gespeichert).
 
-- **Liste wie auf der Vermögen-Seite** (`#ltLegend`, gleiche Zeilen und Stile wie `#legendAssets`): Symbol,
+- **Liste wie auf der Vermögen-Seite** (`#ltLegend`, gleiche Zeilen und Stile wie `#legendAssets`): seit Dez 2026 ohne Symbol,
   Name, Anteil · Art, Wert, Veränderung. Ein Tipp auf eine Zeile tut nichts.
 - **Zeilen:** je Gruppe der **Vermögenswert brutto** (Art ohne „nach Kredit“) und, wenn die Gruppe einen Kredit
-  hat oder bekommt, die **Restschuld als eigene Zeile** (Bank-Symbol, Art „Restschuld“, negativ, rot). Name der
+  hat oder bekommt, die **Restschuld als eigene Zeile** (Art „Restschuld“, negativ, rot). Name der
   Schuld: der Name des Kredits, bei mehreren „Kredite · Gruppe“. Anders als auf der Vermögen-Seite, die eine
   Gruppe netto „nach Kredit“ zeigt, sieht man so die Tilgung. Erst alle Vermögenswerte, dann alle
   Verbindlichkeiten, je Block nach heutigem Betrag sortiert; die Reihenfolge bleibt beim Fahren gleich.

@@ -43,14 +43,14 @@ test('Zeilen: erst Vermögenswerte (brutto), dann Restschulden (negativ), je Blo
   const assets = rows.slice(0, firstLiab);
   assert.ok(assets.every(r => !r.liab && r.now >= 0));
   for (let i = 1; i < assets.length; i++) assert.ok(assets[i - 1].now >= assets[i].now, 'absteigend nach Wert');
-  // Immobilie brutto (die Vermögen-Seite zeigt sie „nach Kredit“), Kredit mit eigenem Namen und Symbol
+  // Immobilie brutto (die Vermögen-Seite zeigt sie „nach Kredit“), Kredit mit eigenem Namen (seit Dez 2026 ohne Symbol)
   const home = rows.find(r => r.key === 'Immobilien' && !r.liab), loan = rows.find(r => r.liab);
   assert.equal(home.now, a.run("buildPlan().groups.find(g=>g.key==='Immobilien').gross"));
   assert.equal(home.kind, 'illiquide', 'ohne „nach Kredit“');
   assert.equal(a.run("_v2GroupKind('Immobilien')"), 'illiquide · nach Kredit', 'Vermögen-Seite unverändert');
   assert.equal(loan.name, 'Kredit Wohnung', 'ein Kredit in der Gruppe: dessen Name');
   assert.equal(loan.kind, 'Restschuld');
-  assert.match(loan.icon, /M3\.5 9 12 4\.5 20\.5 9/, 'Bank-Symbol wie Verbindlichkeiten');
+  assert.equal(loan.icon, undefined, 'Listen ohne Symbole');
   assert.equal(loan.now, -a.run("buildPlan().groups.find(g=>g.key==='Immobilien').debt"));
 });
 
@@ -98,8 +98,9 @@ test('Liste wie auf der Vermögen-Seite, Kopf mit „Zurück zur Prognose“', (
   assert.match(h, /<button type="button" class="v2-lp-btn lt-tl-exit" onclick="ltTimeline\(false\)">.*Zurück zur Prognose<\/button>/);
   assert.match(h, /<ul class="legend-list" id="ltLegend">/);
   assert.equal((h.match(/<li class="legend-row/g) || []).length, a.run('_ltGroupRows(__S).length'));
-  // gleiche Zeile wie _createLegendRow: Symbol, Name, Anteil · Art, Wert, Veränderung
-  assert.match(h, /<li class="legend-row" data-tl="0"><span class="v2-ico"><svg[^]*?<\/svg><\/span><div class="v2-row-l"><span class="legend-name">Immobilien<\/span><span class="v2-sub"><span class="legend-pct">\d+ %<\/span><span class="v2-kind">illiquide<\/span><\/span><\/div><div class="v2-row-r"><span class="legend-val">315\.000 €<\/span><span class="legend-delta"><\/span><\/div><\/li>/);
+  // gleiche Zeile wie _createLegendRow: Name, Anteil · Art, Wert, Veränderung (seit Dez 2026 ohne Symbol)
+  assert.doesNotMatch(h, /v2-ico/);
+  assert.match(h, /<li class="legend-row" data-tl="0"><div class="v2-row-l"><span class="legend-name">Immobilien<\/span><span class="v2-sub"><span class="legend-pct">\d+ %<\/span><span class="v2-kind">illiquide<\/span><\/span><\/div><div class="v2-row-r"><span class="legend-val">315\.000 €<\/span><span class="legend-delta"><\/span><\/div><\/li>/);
   assert.match(h, /<li class="legend-row lt-tl-liab" data-tl="\d+">.*?Kredit Wohnung.*?<span class="legend-pct"><\/span><span class="v2-kind">Restschuld<\/span>.*?<span class="legend-val neg">−202\.000 €<\/span>/);
   assert.match(h, /<div class="ds-seg lt-tl-unit" role="group" aria-label="Einheit"><button type="button" data-tl-unit="n" class="on" aria-pressed="true">Nominal<\/button><button type="button" data-tl-unit="r" class="" aria-pressed="false">Kaufkraft<\/button><\/div><ul class="legend-list" id="ltLegend">/, 'Start nominal');
   assert.match(h, /<p class="lt-tl-note" id="lt-tl-note">.*Nominal: Vergangenheit wie erfasst, Zukunft in Euro des jeweiligen Jahres.*Chart und Gesamtwert oben zeigen heutige Kaufkraft\.<\/p>$/);

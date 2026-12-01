@@ -999,8 +999,8 @@ body.v2-noliab #page-home .kpi-item[data-kpi="assets"],body.v2-noliab #page-home
 .structure-section{padding:0}
 .v2-sec-split{display:flex;justify-content:space-between;gap:12px}
 #legendAssets,#legendAssets-ipad,#ltLegend{background:var(--card);border-radius:16px;gap:0;overflow:hidden}
-#legendAssets .legend-row,#legendAssets-ipad .legend-row,#ltLegend .legend-row{gap:12px;padding:10px 14px 10px 12px;min-height:64px;border-bottom:none;position:relative;justify-content:space-between;transition:background .2s}
-#legendAssets .legend-row+.legend-row::before,#legendAssets-ipad .legend-row+.legend-row::before,#ltLegend .legend-row+.legend-row::before{content:'';position:absolute;top:0;left:62px;right:0;border-top:.5px solid var(--sep)}
+#legendAssets .legend-row,#legendAssets-ipad .legend-row,#ltLegend .legend-row{gap:12px;padding:10px 14px 10px 16px;min-height:64px;border-bottom:none;position:relative;justify-content:space-between;transition:background .2s}
+#legendAssets .legend-row+.legend-row::before,#legendAssets-ipad .legend-row+.legend-row::before,#ltLegend .legend-row+.legend-row::before{content:'';position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
 #legendAssets .legend-row:hover,#legendAssets-ipad .legend-row:hover{border-radius:0}
 #legendAssets .legend-row:active,#legendAssets-ipad .legend-row:active{background:var(--fill)}
 .v2-ico{width:38px;height:38px;border-radius:11px;background:var(--fill);color:var(--ink-soft);display:grid;place-items:center;flex-shrink:0;transition:background .2s,color .2s}
@@ -2470,6 +2470,13 @@ body.dark .kpi-item.kpi-active{box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 
   .kpi-val,#page-home .kpi-val,#page-budget .kpi-val{font-size:26px}
   .kpi-delta{font-size:13px}
 }
+/* ── Ohne Symbole (Dez 2026, Wunsch): Liste, Tab-Leiste und Seitenleiste nur mit Text ──
+   Die Symbole bleiben im Markup, werden aber nicht gezeigt; die aktive Seite ist fett. */
+.nav-btn svg,.sidebar-item svg{display:none}
+.nav-btn{font-size:13px;letter-spacing:0;font-weight:400}
+.nav-btn.active{font-weight:600}
+.nav-btn.has-dot::after{top:calc(50% - 13px);left:calc(50% + 21px);width:7px;height:7px}
+.sidebar-item.active{font-weight:600}
 </style>
 
 <!-- Pull to Refresh Indicator -->
@@ -4010,7 +4017,7 @@ function _createLegendRow(item,color,st){
   const li=document.createElement('li');
   li.className='legend-row';
   li.dataset.assetKey=item.key;
-  li.innerHTML=`<span class="v2-ico">${_v2Icon(item.key)}</span><div class="v2-row-l"><span class="legend-name">${escHTML(_groupDisplayName(item.key))}</span><span class="v2-sub"><span class="legend-pct">${st.pct}</span><span class="v2-kind">${_v2GroupKind(item.key)}</span></span></div><div class="v2-row-r"><span class="legend-val${st.neg?' neg':''}">${fmt(item.val)}</span><span class="legend-delta"></span></div><button class="v2-more" type="button" aria-label="Details">Details</button>`;
+  li.innerHTML=`<div class="v2-row-l"><span class="legend-name">${escHTML(_groupDisplayName(item.key))}</span><span class="v2-sub"><span class="legend-pct">${st.pct}</span><span class="v2-kind">${_v2GroupKind(item.key)}</span></span></div><div class="v2-row-r"><span class="legend-val${st.neg?' neg':''}">${fmt(item.val)}</span><span class="legend-delta"></span></div><button class="v2-more" type="button" aria-label="Details">Details</button>`;
   _setLegendDelta(li.querySelector('.legend-delta'),st.delta);
   /* Tippen hebt das Asset im Chart hervor (erneut tippen = zurück); "Details" öffnet die Aufschlüsselung */
   li.addEventListener('click',(ev)=>{
@@ -14030,11 +14037,11 @@ function _ltGroupRows(S){
   const neg=v=>v==null?null:-v,assets=[],liabs=[];
   plan.groups.forEach((g,j)=>{
     const gv=series(S.histGrossMaps,det.perGross,j),dv=series(S.histDebtMaps,det.perDebt,j),name=_groupDisplayName(g.key);
-    if(g.gross>0.5||gv.r.some(v=>v>0.5))assets.push({key:g.key,liab:false,name,kind:_v2GroupKind(g.key,true),icon:_v2Icon(g.key),now:g.gross,vals:gv.r,valsN:gv.n});
+    if(g.gross>0.5||gv.r.some(v=>v>0.5))assets.push({key:g.key,liab:false,name,kind:_v2GroupKind(g.key,true),now:g.gross,vals:gv.r,valsN:gv.n});
     if(g.debt>0.5||dv.r.some(v=>v>0.5)){
       const fs=_vf().filter(f=>f.category==='liab'&&_liabTargetGroup(f)===g.key);
       const lname=fs.length===1?fs[0].label:g.gross>0.5?L('Kredite · ','Loans · ')+name:name;
-      liabs.push({key:g.key,liab:true,name:lname,kind:L('Restschuld','Outstanding balance'),icon:`<svg viewBox="0 0 24 24">${V2_ICONS.bank}</svg>`,now:-g.debt,vals:dv.r.map(neg),valsN:dv.n.map(neg)});
+      liabs.push({key:g.key,liab:true,name:lname,kind:L('Restschuld','Outstanding balance'),now:-g.debt,vals:dv.r.map(neg),valsN:dv.n.map(neg)});
     }
   });
   const big=(x,y)=>Math.abs(y.now)-Math.abs(x.now);
@@ -14056,7 +14063,7 @@ function _ltTimelineHTML(rows){
   const unit=(u,t)=>{const on=(u==='n')===ltTlNominal;return `<button type="button" data-tl-unit="${u}" class="${on?'on':''}" aria-pressed="${on}">${t}</button>`;};
   const seg=`<div class="ds-seg lt-tl-unit" role="group" aria-label="${L('Einheit','Unit')}">${unit('n',L('Nominal','Nominal'))}${unit('r',L('Kaufkraft','Purchasing power'))}</div>`;
   const view=_ltTlView(rows,null);
-  const li=rows.map((r,i)=>`<li class="legend-row${r.liab?' lt-tl-liab':''}" data-tl="${i}"><span class="v2-ico">${r.icon}</span><div class="v2-row-l"><span class="legend-name">${escHTML(r.name)}</span><span class="v2-sub"><span class="legend-pct">${view[i].pct}</span><span class="v2-kind">${escHTML(r.kind)}</span></span></div><div class="v2-row-r"><span class="legend-val${view[i].v<-0.5?' neg':''}">${fmt(Math.round(view[i].v))}</span><span class="legend-delta"></span></div></li>`).join('');
+  const li=rows.map((r,i)=>`<li class="legend-row${r.liab?' lt-tl-liab':''}" data-tl="${i}"><div class="v2-row-l"><span class="legend-name">${escHTML(r.name)}</span><span class="v2-sub"><span class="legend-pct">${view[i].pct}</span><span class="v2-kind">${escHTML(r.kind)}</span></span></div><div class="v2-row-r"><span class="legend-val${view[i].v<-0.5?' neg':''}">${fmt(Math.round(view[i].v))}</span><span class="legend-delta"></span></div></li>`).join('');
   return head+seg+`<ul class="legend-list" id="ltLegend">${li}</ul><p class="lt-tl-note" id="lt-tl-note">${_ltTlNote()}</p>`;
 }
 function _ltTlNote(){
