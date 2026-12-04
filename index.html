@@ -2485,7 +2485,39 @@ body.dark .kpi-item.kpi-active,body.dark .kpi-item:not(.flipped):active{backgrou
 .ds-toast{bottom:calc(28px + env(safe-area-inset-bottom))}
 .sidebar-toggle{position:relative}
 /* Installierte iPhone-App: Menü-Inhalt wie die Kopfzeile unterhalb des Unschärfe-Verlaufs unter der Statusleiste; das X steht auf Höhe der Kopfzeilen-Knöpfe */
-@media (display-mode: standalone) and (max-width:767px){.sidebar{padding-top:calc(env(safe-area-inset-top) + 24px)}}
+@media (max-width:1279px){
+  /* Menü (iPhone/iPad): kein Seitenbalken mehr. Die Seite wird unscharf, die Bereiche erscheinen groß unten links im Daumenbereich,
+     Schließen unten rechts. Tippen auf die unscharfe Fläche schließt. */
+  .sidebar-overlay{display:block;opacity:0;pointer-events:none;background:color-mix(in srgb,var(--bg) 50%,transparent);
+    -webkit-backdrop-filter:blur(20px) saturate(1.15);backdrop-filter:blur(20px) saturate(1.15);transition:opacity .35s ease}
+  .sidebar-overlay.show{opacity:1;pointer-events:auto}
+  .sidebar{inset:0;width:auto;background:none;border:none;transform:none;gap:0;
+    padding:0 28px calc(env(safe-area-inset-bottom) + 40px);justify-content:flex-end;pointer-events:none;visibility:hidden;
+    transition:visibility 0s .4s,opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+  .sidebar.open,.sidebar.sb-drag{visibility:visible;transition:visibility 0s,opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+  .sidebar.sb-drag{transition:none}
+  .sidebar-item{pointer-events:auto;width:auto;align-self:flex-start;padding:7px 0;border-radius:0;background:none!important;
+    font-size:36px;line-height:1.15;letter-spacing:-.02em;font-weight:400;color:var(--muted);
+    opacity:0;transform:translateY(16px);transition:opacity .25s ease,transform .45s cubic-bezier(.2,.8,.2,1),color .2s}
+  .sidebar-item.active{color:var(--ink);font-weight:500}
+  .sidebar.open .sidebar-item,.sidebar.sb-drag .sidebar-item{opacity:1;transform:none}
+  .sidebar.sb-drag .sidebar-item{transition:none}
+  .sidebar.open .sidebar-item:nth-of-type(2){transition-delay:40ms}
+  .sidebar.open .sidebar-item:nth-of-type(3){transition-delay:80ms}
+  .sidebar.open .sidebar-item:nth-of-type(4){transition-delay:120ms}
+  .sidebar-header{position:absolute;right:22px;bottom:calc(env(safe-area-inset-bottom) + 44px);margin:0;pointer-events:auto;
+    opacity:0;transform:scale(.8);transition:opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+  .sidebar.open .sidebar-header,.sidebar.sb-drag .sidebar-header{opacity:1;transform:none}
+  .sidebar-title{display:none}
+  #sidebarClose{width:46px;height:46px;border-radius:50%;background:var(--fill);color:var(--ink);display:grid;place-items:center}
+  #sidebarClose svg{width:20px;height:20px}
+}
+/* iPad: gleiche Unschärfe, die Bereiche bleiben aber oben (unter dem Menü-Knopf), Schließen oben rechts */
+@media (min-width:768px) and (max-width:1279px){
+  .sidebar{justify-content:flex-start;padding:calc(env(safe-area-inset-top) + 112px) 32px 0}
+  .sidebar-item{transform:translateY(-12px)}
+  .sidebar-header{bottom:auto;top:calc(env(safe-area-inset-top) + 40px);right:24px}
+}
 </style>
 
 <!-- Pull to Refresh Indicator -->
@@ -6169,23 +6201,22 @@ function setupBottomNav(){
   close.addEventListener('click',closeSidebar);
   overlay.addEventListener('click',closeSidebar);
 
-  /* Wischgeste (iPhone/iPad): vom linken Rand nach rechts zieht das Menü heraus, nach links schiebt es zurück.
-     Das Menü folgt dem Finger; beim Loslassen entscheiden Weg und Tempo. */
+  /* Wischgeste (iPhone/iPad): vom linken Rand nach rechts blendet das Menü ein (Seite wird unscharf, Bereiche erscheinen unten),
+     nach links wieder aus. Das Einblenden folgt dem Finger; beim Loslassen entscheiden Weg und Tempo. */
   (function(){
-    const EDGE=24;let g=null;
+    const EDGE=24,RANGE=180;let g=null;
     const blocked=()=>window.matchMedia('(min-width:1280px)').matches||_sheetOpen||!!document.querySelector('.ask-overlay,#dsOverlay.show');
-    const width=()=>sidebar.getBoundingClientRect().width||240;
-    function set(px){/* px: sichtbarer Teil des Menüs */
-      const w=width(),p=Math.max(0,Math.min(w,px));
-      sidebar.style.transform=`translateX(${p-w}px)`;
-      overlay.style.display='block';overlay.style.opacity=String(p/w);
+    function set(p){/* p: 0 = zu, 1 = offen */
+      p=Math.max(0,Math.min(1,p));
+      sidebar.style.opacity=String(p);sidebar.style.transform=`translateX(${Math.round((p-1)*36)}px)`;
+      overlay.style.opacity=String(p);
     }
-    function reset(){sidebar.style.transition=sidebar.style.transform='';overlay.style.transition=overlay.style.display=overlay.style.opacity='';}
+    function reset(){sidebar.classList.remove('sb-drag');sidebar.style.opacity=sidebar.style.transform='';overlay.style.transition=overlay.style.opacity='';}
     window.addEventListener('touchstart',e=>{
       g=null;if(e.touches.length!==1||blocked())return;
       const t=e.touches[0],open=sidebar.classList.contains('open');
       if(!open&&t.clientX>EDGE)return;
-      g={open,x:t.clientX,y:t.clientY,t:Date.now(),drag:false,last:t.clientX,lt:Date.now(),v:0};
+      g={open,x:t.clientX,y:t.clientY,drag:false,last:t.clientX,lt:Date.now(),v:0,p:open?1:0};
     },{passive:true,capture:true});
     window.addEventListener('touchmove',e=>{
       if(!g)return;
@@ -6194,25 +6225,23 @@ function setupBottomNav(){
         if(Math.abs(dx)<8&&Math.abs(dy)<8)return;
         /* Nur waagerecht und in die passende Richtung, sonst bleibt es beim Scrollen */
         if(Math.abs(dy)>Math.abs(dx)*.8||(g.open?dx>0:dx<0)){g=null;return;}
-        g.drag=true;sidebar.style.transition='none';overlay.style.transition='none';
+        g.drag=true;sidebar.classList.add('sb-drag');overlay.style.transition='none';
       }
       const now=Date.now();if(now>g.lt){g.v=(t.clientX-g.last)/(now-g.lt);g.last=t.clientX;g.lt=now;}
       if(e.cancelable)e.preventDefault();e.stopPropagation();
-      set(g.open?width()+dx:dx);
+      g.p=(g.open?1:0)+dx/RANGE;set(g.p);
     },{passive:false,capture:true});
     function end(e){
       if(!g)return;const s=g;g=null;if(!s.drag)return;
       if(e&&e.cancelable)e.preventDefault();
-      const w=width(),vis=w+(new DOMMatrixReadOnly(getComputedStyle(sidebar).transform).m41||0);
       const v=Date.now()-s.lt<80?s.v:0;/* Finger stand vor dem Loslassen still: nur der Weg zählt */
-      const open=v>.4?true:v<-.4?false:vis>w/2;
-      reset();
-      /* Ohne Übergangs-Unterbrechung vom Fingerpunkt aus weiterlaufen lassen */
-      sidebar.style.transform=`translateX(${vis-w}px)`;void sidebar.offsetWidth;sidebar.style.transform='';
+      const open=v>.4?true:v<-.4?false:s.p>.5;
       if(open)openSidebar();else closeSidebar();
+      /* Vom Fingerpunkt aus weiterlaufen lassen: Übergänge wieder an, dann Inline-Werte lösen */
+      void sidebar.offsetWidth;reset();
     }
     window.addEventListener('touchend',end,{passive:false,capture:true});
-    window.addEventListener('touchcancel',()=>{if(g&&g.drag){g=null;reset();if(sidebar.classList.contains('open'))openSidebar();else closeSidebar();}g=null;},{capture:true});
+    window.addEventListener('touchcancel',()=>{if(g&&g.drag){reset();if(sidebar.classList.contains('open'))openSidebar();else closeSidebar();}g=null;},{capture:true});
   })();
 
   document.querySelectorAll('.sidebar-item').forEach(item=>{
